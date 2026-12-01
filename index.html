@@ -135,7 +135,7 @@ body.lightslide .nav.n{background:linear-gradient(270deg,rgba(0,0,0,.08),transpa
     <h1 style="font-size:40px;font-weight:800;margin-bottom:8px">Halo, <span id="userName"></span></h1>
     <p style="color:var(--mute);margin-bottom:32px">Pilih materi presentasi yang ingin dibuka.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,320px));gap:24px;justify-content:start">
-      <div onclick="enterPresentation()" style="background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:all .2s;aspect-ratio:1/1;max-width:340px;display:flex;flex-direction:column" onmouseover="this.style.borderColor='var(--lime)'" onmouseout="this.style.borderColor='var(--line)'">
+      <div onclick="askPass()" style="background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:all .2s;aspect-ratio:1/1;max-width:340px;display:flex;flex-direction:column" onmouseover="this.style.borderColor='var(--lime)'" onmouseout="this.style.borderColor='var(--line)'">
         <div style="flex:1;background:radial-gradient(600px 300px at 80% -10%,rgba(43,196,116,.3),transparent 60%),linear-gradient(160deg,#04110b,#0a2417);display:flex;align-items:center;justify-content:center;position:relative;min-height:180px">
           <div style="text-align:center;padding:20px">
             <div style="font:700 12px/1 var(--mono);letter-spacing:.18em;color:var(--lime);margin-bottom:10px">STRATEGI GROWTH</div>
@@ -157,8 +157,20 @@ body.lightslide .nav.n{background:linear-gradient(270deg,rgba(0,0,0,.08),transpa
       </div>
     </div>
   </div>
+<div id="pwBox" style="display:none;position:absolute;inset:0;background:rgba(4,17,11,.92);align-items:center;justify-content:center;z-index:5">
+  <div style="width:100%%;max-width:420px;padding:36px;border-radius:20px;background:var(--panel);border:1px solid var(--line);text-align:center">
+    <div style="font:700 13px/1 var(--mono);letter-spacing:.2em;color:var(--lime);margin-bottom:12px">MATERI TERKUNCI</div>
+    <h2 style="font-size:26px;font-weight:800;margin-bottom:20px">Masukkan password</h2>
+    <input id="pwInput" type="password" placeholder="Password" style="width:100%%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-size:18px;outline:none;margin-bottom:8px" onkeydown="if(event.key==='Enter')checkPass();if(event.key==='Escape')document.getElementById('pwBox').style.display='none'">
+    <div id="pwErr" style="visibility:hidden;color:#ff6b5f;font-size:14px;margin-bottom:12px">Password salah, coba lagi.</div>
+    <div style="display:flex;gap:10px"><button onclick="document.getElementById('pwBox').style.display='none'" style="flex:1;padding:14px;border-radius:12px;background:transparent;border:1px solid var(--line);color:var(--mute);font-weight:700;cursor:pointer">Batal</button><button onclick="checkPass()" style="flex:1;padding:14px;border-radius:12px;background:var(--lime);color:#04110b;font-weight:800;border:0;cursor:pointer">Buka</button></div>
+  </div></div>
 </div>
 <script>
+var PW_HASH=5647646472076603;
+function _h(s){var h1=0xdeadbeef,h2=0x41c6ce57,i,c;for(i=0;i<s.length;i++){c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0);}
+function askPass(){var b=document.getElementById('pwBox');b.style.display='flex';var i=document.getElementById('pwInput');i.value='';document.getElementById('pwErr').style.visibility='hidden';setTimeout(function(){i.focus()},50);}
+function checkPass(){if(_h(document.getElementById('pwInput').value)===PW_HASH){document.getElementById('pwBox').style.display='none';enterPresentation();}else{var e=document.getElementById('pwErr');e.style.visibility='visible';document.getElementById('pwInput').select();}}
 function doLogin(){
   var name = document.getElementById('nameInput').value.trim();
   if(!name){ alert('Isi nama dulu ya'); return; }
