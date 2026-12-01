@@ -148,7 +148,7 @@ body.lightslide .nav.n{background:linear-gradient(270deg,rgba(0,0,0,.08),transpa
           <div style="color:var(--mute);font-size:13px;margin-bottom:10px">Afif Alam Naftiansyah · Adsy Team</div>
           <div style="display:flex;justify-content:space-between;align-items:center">
             <div>
-              <div style="font-size:12px;color:var(--mute)">44 slide</div>
+              <div style="font-size:12px;color:var(--mute)">48 slide</div>
               <div style="font-size:11px;color:var(--lime);margin-top:2px">November 2026</div>
             </div>
             <div style="background:rgba(155,224,44,.15);color:var(--lime);padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700">BUKA</div>
@@ -2105,13 +2105,227 @@ document.getElementById('nameInput').addEventListener('keydown', function(e){
   <div class="a fd pop" style="--d:1.1s"><h6>ORDER TERBARU</h6><div id="lpFeed"></div></div>
   <div class="a lg pop" style="--d:1.2s"><h6>CATATAN TIM</h6><div id="lpLog"></div></div>
 </section>
+<style>
+/* ===== PDF 2: sistem yang akan dibikin ===== */
+.ai .bl{list-style:none}
+.ai .bl li{position:relative;padding-left:38px;font-size:29px;line-height:1.42;color:var(--mute);margin-top:18px}
+.ai .bl li::before{content:"";position:absolute;left:0;top:.5em;width:15px;height:15px;border-radius:4px;background:var(--lime);box-shadow:0 0 14px rgba(155,224,44,.6)}
+.ai .bl li b{color:#fff;font-weight:700}
+.ai .bl li{opacity:1}
+.slide.on.ai .bl li{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.9s + var(--i)*.35s)}
+.ai .sim{font:700 18px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--lime)}
+.ai .h84{font-size:84px;line-height:1.04;font-weight:800;letter-spacing:-.03em;color:#fff}
+.ai .h84 em{font-style:normal;color:var(--lime)}
+
+/* N1 daftar */
+#n1 .rw{left:96px;width:1728px;height:176px;border-radius:26px;background:linear-gradient(90deg,rgba(255,255,255,.075),rgba(255,255,255,.03));border:1px solid var(--line);display:flex;align-items:center;gap:44px;padding:0 54px;overflow:hidden}
+#n1 .rw::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(155,224,44,.22) 50%,transparent 65%);transform:translateX(-120%)}
+.slide.on#n1 .rw::before{animation:scan 7s ease-in-out infinite;animation-delay:calc(2.2s + var(--i)*1s)}
+.slide.on#n1 .rw{animation:sl2 .9s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(.45s + var(--i)*.22s)}
+@keyframes sl2{from{opacity:0;transform:translateX(-120px)}}
+#n1 .nn{font:800 72px/1 var(--display);color:var(--lime);width:110px;flex:none}
+#n1 .dv{width:2px;height:80px;background:rgba(255,255,255,.18);flex:none}
+#n1 .tt{font-size:64px;font-weight:800;letter-spacing:-.02em;flex:1;white-space:nowrap}
+#n1 .ic2{width:96px;height:96px;flex:none;overflow:visible}
+.slide.on#n1 .pls{animation:pg2 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pg2{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+.slide.on#n1 .whl{animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:center}
+.slide.on#n1 .brn{stroke-dasharray:1;animation:drw 2.4s ease-in-out infinite}
+
+/* N2 live website */
+#n2 .tx{left:96px;top:230px;width:660px}
+#n2 .flow{left:96px;top:900px;display:flex;align-items:center;gap:16px;font-size:23px;font-weight:600;color:var(--mute);white-space:nowrap}
+#n2 .flow span.c{padding:11px 20px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(155,224,44,.3);color:#fff}
+#n2 .flow .ar{position:relative;width:70px;height:4px;background:rgba(155,224,44,.3);border-radius:2px;overflow:visible}
+#n2 .flow .ar::after{content:"";position:absolute;top:-5px;left:0;width:14px;height:14px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime)}
+.slide.on#n2 .flow .ar::after{animation:trv2 1.6s ease-in-out infinite}
+@keyframes trv2{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(56px);opacity:0}}
+#n2 .bw{left:820px;top:150px;width:1004px;height:700px;border-radius:20px;background:#f4f1ea;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 100px rgba(0,0,0,.55);overflow:hidden;color:#1c1c1c}
+#n2 .bb2{height:42px;background:#1b2b22;display:flex;align-items:center;gap:8px;padding:0 16px;color:#cfe0d4;font:500 14px/1 var(--mono)}
+#n2 .bb2 i{width:12px;height:12px;border-radius:50%;background:#3b5446}
+#n2 .bb2 u{text-decoration:none;margin-left:14px;background:#0e1a13;border-radius:8px;padding:7px 18px}
+#n2 .bb2 .kr{margin-left:auto;display:flex;align-items:center;gap:8px;background:#fff;color:#1c1c1c;border-radius:999px;padding:6px 14px;font:700 13px/1 var(--display)}
+#n2 .bb2 .kr b{background:#ff6a3a;color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+#n2 .vd{position:absolute;left:0;top:42px;width:640px;bottom:0;background:linear-gradient(180deg,#27323a,#10161b)}
+#n2 .hs{position:absolute;left:210px;top:170px;width:220px;height:440px}
+#n2 .lv{position:absolute;left:22px;top:20px;display:flex;gap:10px;align-items:center;font:700 14px/1 var(--display);color:#fff}
+#n2 .lv b{background:#e8312a;border-radius:5px;padding:6px 10px;letter-spacing:.06em}
+#n2 .lv b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:6px}
+.slide.on#n2 .lv b::before{animation:blink 1s steps(1) infinite}
+#n2 .lv span{background:rgba(0,0,0,.45);border-radius:5px;padding:6px 10px;font-weight:600}
+#n2 .toast{position:absolute;right:22px;top:20px;background:#fff;color:#1c1c1c;border-radius:999px;padding:10px 18px;font:700 14px/1 var(--display);box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;transform:translateY(-10px)}
+#n2 .toast.sh{animation:tst 2.6s ease both}
+@keyframes tst{0%{opacity:0;transform:translateY(-12px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
+#n2 .hrt{position:absolute;bottom:30px;font-size:30px;opacity:0}
+.slide.on#n2 .hrt{animation:hrt 4s ease-in infinite;animation-delay:calc(1.5s + var(--h)*.9s)}
+@keyframes hrt{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx,30px),-280px) scale(1.1)}}
+#n2 .pl{position:absolute;left:640px;top:42px;right:0;bottom:0;background:#faf7f2;padding:18px 18px}
+#n2 .pl h6{font:700 12px/1 var(--mono);letter-spacing:.14em;color:#7a7266;margin-bottom:12px}
+#n2 .pc2{background:#fff;border:1px solid #e6dfd2;border-radius:14px;padding:12px;margin-bottom:12px;display:flex;gap:12px;align-items:center;transition:all .3s}
+#n2 .pc2.hl{border:2px solid #ff6a3a;box-shadow:0 0 0 6px rgba(255,106,58,.14)}
+#n2 .pk{width:58px;height:70px;border-radius:8px;background:linear-gradient(135deg,#2f9e55,#1a6b3a);display:grid;place-items:center;color:#fff;font:800 10px/1.1 var(--display);text-align:center;flex:none}
+#n2 .pc2 b{font:700 15px/1.2 var(--display);display:block}
+#n2 .pc2 small{font:500 14px/1.3 var(--display);color:#6a6458;display:block;margin:3px 0 8px}
+#n2 .pc2 u{text-decoration:none;display:block;background:#111;color:#fff;border-radius:8px;padding:8px;text-align:center;font:700 12.5px/1 var(--display)}
+#n2 .pc2.hl u{background:#ff6a3a}
+
+/* N3 split test */
+#n3 .tx{left:96px;top:260px;width:640px}
+#n3 .nd{left:790px;top:470px;width:290px;border-radius:16px;background:rgba(255,255,255,.07);border:1.5px solid rgba(155,224,44,.6);padding:18px 22px;font-family:var(--mono)}
+#n3 .nd small{display:block;font:500 15px/1.3 var(--display);color:var(--mute)}
+#n3 .nd b{display:block;font:700 17px/1.3 var(--mono);color:#fff;margin-top:6px}
+#n3 .nd em{display:block;margin-top:14px;font:500 15px/1.3 var(--display);font-style:normal;color:var(--mute)}
+#n3 .wires{left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+#n3 .lp{left:1260px;width:564px;height:206px;border-radius:20px;background:#f6f1e8;color:#1c1c1c;display:flex;gap:22px;align-items:center;padding:0 26px;transition:opacity .6s,filter .6s,transform .6s,box-shadow .6s}
+#n3 .th{width:128px;height:140px;border-radius:14px;flex:none}
+#n3 .lp h5{font:700 22px/1.1 var(--display)}
+#n3 .lp .st{font:500 17px/1.5 var(--display);color:#6a6458;margin-top:6px}
+#n3 .lp .st b{color:#1c1c1c}
+#n3 .lp .cv{font:800 20px/1 var(--display);margin-top:8px}
+#n3 .bar3{height:9px;border-radius:5px;background:rgba(0,0,0,.1);margin-top:8px;overflow:hidden}
+#n3 .bar3 i{display:block;height:100%;border-radius:5px;background:#ff6a3a;transition:width .5s}
+#n3 .lp.lose{opacity:.35;filter:grayscale(1);transform:scale(.96)}
+#n3 .lp.win{box-shadow:0 0 0 5px #9be02c,0 0 60px rgba(155,224,44,.6);transform:scale(1.04)}
+#n3 .tag3{position:absolute;right:16px;top:-14px;padding:7px 14px;border-radius:999px;font:800 13px/1 var(--mono);letter-spacing:.08em;opacity:0;transition:opacity .4s}
+#n3 .lp.lose .tag3.l{opacity:1;background:#e8472f;color:#fff}
+#n3 .lp.win .tag3.w{opacity:1;background:#9be02c;color:#06200f}
+#n3 .cap3{left:790px;top:330px;font:500 18px/1.4 var(--display);color:var(--mute);width:380px}
+
+/* N4 spinwell */
+#n4 .tx{left:96px;top:150px;width:600px}
+#n4 .h66{font-size:68px;line-height:1.05;font-weight:800;letter-spacing:-.03em;color:#fff}
+#n4 .h66 em{font-style:normal;color:var(--lime)}
+#n4 .ph{top:190px;width:318px;height:700px;border-radius:46px;background:#fff;border:10px solid #15201a;box-shadow:0 0 0 3px #3a4a41,0 40px 80px rgba(0,0,0,.55);overflow:hidden;color:#1c1c1c;text-align:center}
+#n4 .ph::before{content:"";position:absolute;left:50%;top:10px;width:96px;height:26px;margin-left:-48px;border-radius:14px;background:#15201a;z-index:5}
+#n4 .ph h4{margin-top:60px;font:800 20px/1.2 var(--display);color:#e8472f}
+#n4 .ph p{font:500 12px/1.4 var(--display);color:#6a6458;margin:6px 14px 0}
+#n4 .wh{position:relative;width:260px;height:260px;margin:14px auto 0}
+#n4 .wh svg{width:260px;height:260px;overflow:visible}
+.slide.on#n4 .wr{animation:wsp 9s cubic-bezier(.12,.7,.1,1) infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wsp{0%,6%{transform:rotate(-30deg)}55%,100%{transform:rotate(1410deg)}}
+#n4 .pt svg{width:28px;height:36px}
+#n4 .pt{position:absolute;left:50%;top:-16px;margin-left:-14px;width:28px;height:36px;z-index:3}
+#n4 .btn{margin:16px auto 0;width:230px;padding:16px 0;border-radius:999px;background:#e8472f;color:#fff;font:800 16px/1 var(--display)}
+.slide.on#n4 .btn{animation:bp 1.6s ease-in-out infinite}
+@keyframes bp{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#n4 .rs{margin:14px auto 0;width:230px;padding:12px;border-radius:14px;background:#e9f9ee;border:2px solid #2eab4f;font:800 15px/1.3 var(--display);color:#157a36;opacity:0}
+.slide.on#n4 .rs{animation:rs 9s ease infinite}
+@keyframes rs{0%,56%{opacity:0;transform:scale(.7)}62%,95%{opacity:1;transform:none}100%{opacity:0}}
+#n4 .gf{font-size:44px;margin-top:52px}
+#n4 .gl2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 14px 0;font:600 11px/1.2 var(--display)}
+#n4 .gl2 span{border:1.5px solid #e6dfd2;border-radius:8px;padding:9px 4px;background:#fdf8ee}
+.slide.on#n4 .gl2 span{animation:cl 8s ease-in-out infinite;animation-delay:calc(var(--k)*2s)}
+@keyframes cl{0%,22%,100%{background:#fdf8ee;border-color:#e6dfd2}8%,16%{background:#ffe7c9;border-color:#ff9a3a}}
+#n4 .tk{margin:16px 18px 0;text-align:left}
+#n4 .tk b{font:800 18px/1 var(--display);display:block}
+#n4 .tk small{font:500 11px/1.3 var(--display);color:#6a6458}
+#n4 .pr{position:relative;height:5px;background:#e6dfd2;border-radius:3px;margin:16px 4px 6px}
+#n4 .pr i{position:absolute;left:0;top:0;bottom:0;width:100%;background:#e8472f;border-radius:3px;transform-origin:left;animation:prg 9s ease-in-out infinite}
+@keyframes prg{0%{transform:scaleX(.15)}60%,100%{transform:scaleX(.52)}}
+#n4 .pr s{position:absolute;top:-5px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid #e6dfd2}
+#n4 .stg{display:flex;justify-content:space-between;font:500 9.5px/1 var(--display);color:#8a8478}
+#n4 .cr2{font-size:30px;margin:14px auto 0}
+.slide.on#n4 .cr2{animation:mv 4s ease-in-out infinite}
+@keyframes mv{0%,100%{transform:translateX(-50px)}50%{transform:translateX(50px)}}
+#n4 .nt{margin:14px 14px 0;background:#fff4d6;border-radius:10px;padding:10px;font:500 11px/1.4 var(--display);text-align:left}
+#n4 .stp{left:1395px;width:429px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);padding:22px 24px;display:flex;gap:18px;align-items:center;font-size:23px;line-height:1.35;font-weight:600}
+#n4 .stp i{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:800 22px/1 var(--display);font-style:normal;background:rgba(255,255,255,.12);color:#fff}
+.slide.on#n4 .stp{animation:sl2 .8s cubic-bezier(.2,.9,.2,1) both,stg 9s ease-in-out infinite;animation-delay:calc(1.4s + var(--i)*.2s),calc(var(--i)*3s)}
+@keyframes stg{0%,30%,100%{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.05);box-shadow:none}6%,24%{border-color:#9be02c;background:rgba(155,224,44,.14);box-shadow:0 0 40px rgba(155,224,44,.25)}}
+</style>
+<section class="slide ai" id="n1">
+  <div class="a ey rise" style="left:96px;top:90px">Bagian berikutnya</div>
+  <h1 class="a rise" style="--d:.1s;left:92px;top:130px;font-size:80px;line-height:1.05;white-space:nowrap">Sistem yang akan dibikin <em>setelah ini:</em></h1>
+  <div class="a rw" style="top:340px;--i:0"><div class="nn">01</div><div class="dv"></div><div class="tt">Live di website</div>
+    <svg class="ic2" viewBox="0 0 96 96"><rect x="8" y="20" width="80" height="54" rx="10" fill="none" stroke="#9be02c" stroke-width="5"/><path d="M40 36l24 12-24 12z" fill="#9be02c"/><circle class="pls" cx="80" cy="14" r="7" fill="#ff5a5a"/><circle cx="80" cy="14" r="7" fill="#ff5a5a"/></svg></div>
+  <div class="a rw" style="top:546px;--i:1"><div class="nn">02</div><div class="dv"></div><div class="tt">Split test landing page</div>
+    <svg class="ic2" viewBox="0 0 96 96"><circle cx="14" cy="48" r="8" fill="#9be02c"/><path class="brn" pathLength="1" d="M22 48C44 48 44 20 70 20M22 48H70M22 48C44 48 44 76 70 76" fill="none" stroke="#9be02c" stroke-width="5" stroke-linecap="round"/><g fill="#c8f56a"><rect x="70" y="12" width="20" height="16" rx="4"/><rect x="70" y="40" width="20" height="16" rx="4"/><rect x="70" y="68" width="20" height="16" rx="4"/></g></svg></div>
+  <div class="a rw" style="top:752px;--i:2"><div class="nn">03</div><div class="dv"></div><div class="tt">Game Spinwell: agar RO naik dan RTS turun</div>
+    <svg class="ic2" viewBox="0 0 96 96"><g class="whl"><circle cx="48" cy="48" r="38" fill="none" stroke="#9be02c" stroke-width="5"/><path d="M48 10V86M10 48H86M21 21L75 75M75 21L21 75" stroke="#9be02c" stroke-width="3.5" opacity=".7"/></g><circle cx="48" cy="48" r="8" fill="#c8f56a"/><path d="M48 2l7 14H41z" fill="#ff5a5a"/></svg></div>
+</section>
+<section class="slide ai" id="n2">
+  <div class="a tx">
+    <div class="sim rise">Simulasi website · 01</div>
+    <h1 class="h84 rise" style="--d:.1s;margin-top:22px">Live di website <em>sendiri.</em></h1>
+    <ul class="bl" style="margin-top:34px">
+      <li style="--i:0">Video live tampil di website, <b>produknya nongol di sampingnya.</b></li>
+      <li style="--i:1">Penonton langsung <b>+ Keranjang</b> tanpa pindah aplikasi.</li>
+      <li style="--i:2">Siaran dari OBS ke YouTube, bisa barengan ke TikTok.</li>
+    </ul>
+  </div>
+  <div class="a flow rise" style="--d:1.6s"><span class="c">Siaran dari OBS</span><span class="ar"></span><span class="c">YouTube + TikTok</span><span class="ar"></span><span class="c" style="border-color:var(--lime);color:var(--lime)">tampil di website sendiri</span></div>
+  <div class="a bw pop" style="--d:.4s">
+    <div class="bb2"><i></i><i></i><i></i><u>primagold.com/live</u><span class="kr">Keranjang <b id="n2Cart">0</b></span></div>
+    <div class="vd">
+      <svg class="hs" viewBox="0 0 220 440"><circle cx="110" cy="80" r="56" fill="#e8b89a"/><path d="M10 440C10 300 40 190 110 190S210 300 210 440z" fill="#2a3640"/><rect x="82" y="260" width="56" height="46" rx="12" fill="#f2a05a"/></svg>
+      <div class="lv"><b>LIVE</b><span><u id="n2View" style="text-decoration:none">1.284</u> nonton</span></div>
+      <div class="toast" id="n2Toast">+1 PrimaGold 1 Box masuk keranjang</div>
+      <span class="hrt" style="left:70px;--h:0;--dx:40px">❤</span><span class="hrt" style="left:120px;--h:1;--dx:-30px">🔥</span><span class="hrt" style="left:90px;--h:2;--dx:60px">❤</span><span class="hrt" style="left:150px;--h:3;--dx:-50px">👍</span>
+    </div>
+    <div class="pl"><h6>PRODUK DI LIVE</h6>
+      <div class="pc2" id="n2P0"><div class="pk">PRIMA<br>GOLD</div><div><b>PrimaGold 1 Box</b><small>Rp45.000</small><u>+ Keranjang</u></div></div>
+      <div class="pc2" id="n2P1"><div class="pk">PRIMA<br>GOLD</div><div><b>PrimaGold 4 Box</b><small>Rp115.000</small><u>+ Keranjang</u></div></div>
+      <div class="pc2" id="n2P2"><div class="pk">PRIMA<br>GOLD</div><div><b>PrimaGold 6 Box</b><small>Rp190.000</small><u>+ Keranjang</u></div></div>
+    </div>
+  </div>
+</section>
+<section class="slide ai" id="n3">
+  <div class="a tx">
+    <div class="sim rise">Simulasi website · 02</div>
+    <h1 class="h84 rise" style="--d:.1s;margin-top:22px">Split test <em>landing page.</em></h1>
+    <ul class="bl" style="margin-top:34px">
+      <li style="--i:0"><b>Satu link iklan,</b> traffic-nya dibagi rata ke beberapa versi landing page.</li>
+      <li style="--i:1">Sistem nyatet versi mana yang paling banyak jadi pesanan.</li>
+      <li style="--i:2">Yang kalah dimatiin, <b>yang menang di-scale.</b></li>
+    </ul>
+  </div>
+  <svg class="a wires" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path d="M1080 560C1160 560 1160 280 1260 280M1080 560H1260M1080 560C1160 560 1160 830 1260 830" fill="none" stroke="rgba(155,224,44,.45)" stroke-width="2.5" stroke-dasharray="7 9"/>
+    <g fill="#c8f56a"><circle r="6"><animateMotion dur="2.2s" repeatCount="indefinite" path="M1080,560C1160,560 1160,280 1260,280"/></circle><circle r="6"><animateMotion dur="2.2s" begin="-1.1s" repeatCount="indefinite" path="M1080,560C1160,560 1160,280 1260,280"/></circle>
+    <circle r="6"><animateMotion dur="2.2s" begin="-.5s" repeatCount="indefinite" path="M1080,560L1260,560"/></circle><circle r="6"><animateMotion dur="2.2s" begin="-1.6s" repeatCount="indefinite" path="M1080,560L1260,560"/></circle>
+    <circle r="6"><animateMotion dur="2.2s" begin="-.3s" repeatCount="indefinite" path="M1080,560C1160,560 1160,830 1260,830"/></circle><circle r="6"><animateMotion dur="2.2s" begin="-1.4s" repeatCount="indefinite" path="M1080,560C1160,560 1160,830 1260,830"/></circle></g>
+  </svg>
+  <div class="a nd pop" style="--d:.5s;top:470px"><small>Satu link iklan</small><b>primagold.com/go/promo</b><em>Pengunjung dibagi rata ke 3 versi</em></div>
+  <div class="a lp rise" id="n3L0" style="top:177px;--d:0.6s"><span class="tag3 w">MENANG · SCALE</span><span class="tag3 l">DIMATIIN</span><div class="th" style="background:linear-gradient(160deg,#e2a37f,#b9704a)"></div><div style="flex:1"><h5>LP A · Review</h5><div class="st">Pengunjung <b id="n3V0">1420</b><br>Pesanan <b id="n3O0">30</b></div><div class="cv" id="n3C0" style="color:#e8472f">CVR 2.1%</div><div class="bar3"><i id="n3B0" style="width:50%"></i></div></div></div>
+  <div class="a lp rise" id="n3L1" style="top:457px;--d:0.8s"><span class="tag3 w">MENANG · SCALE</span><span class="tag3 l">DIMATIIN</span><div class="th" style="background:linear-gradient(160deg,#f0a2b6,#c8506f)"></div><div style="flex:1"><h5>LP B · Momen</h5><div class="st">Pengunjung <b id="n3V1">1415</b><br>Pesanan <b id="n3O1">40</b></div><div class="cv" id="n3C1" style="color:#e8472f">CVR 2.8%</div><div class="bar3"><i id="n3B1" style="width:50%"></i></div></div></div>
+  <div class="a lp rise" id="n3L2" style="top:727px;--d:1.0s"><span class="tag3 w">MENANG · SCALE</span><span class="tag3 l">DIMATIIN</span><div class="th" style="background:linear-gradient(160deg,#a9d4e8,#4a8fb3)"></div><div style="flex:1"><h5>LP C · Kuis</h5><div class="st">Pengunjung <b id="n3V2">1418</b><br>Pesanan <b id="n3O2">58</b></div><div class="cv" id="n3C2" style="color:#e8472f">CVR 4.1%</div><div class="bar3"><i id="n3B2" style="width:50%"></i></div></div></div>
+</section>
+<section class="slide ai" id="n4">
+  <div class="a tx">
+    <div class="sim rise">Simulasi website · 03</div>
+    <h1 class="h66 rise" style="--d:.1s;margin-top:22px">Game Spinwell: agar RO naik dan <em>RTS turun.</em></h1>
+    <div class="rise gx" style="--d:.5s;width:86px;height:6px;background:var(--lime);border-radius:3px;margin-top:22px"></div>
+    
+  </div>
+  <div class="a ph pop" style="left:690px;--d:.4s">
+    <h4>📦 Paket Sudah Sampai!</h4><p>Putar roda keberuntungan &amp; dapatkan hadiah spesial</p>
+    <div class="wh"><div class="pt"><svg viewBox="0 0 28 36"><path d="M14 36L2 8a14 14 0 0124 0z" fill="#fff" stroke="#e8472f" stroke-width="3"/></svg></div>
+      <svg viewBox="0 0 260 260"><g class="wr"><circle cx="130" cy="130" r="124" fill="#fff" stroke="#e8472f" stroke-width="8"/>
+        <g transform="translate(130 130)"><path d="M0 0L0-112A112 112 0 0 1 97-56z" fill="#2f6fd1"/><path d="M0 0L97-56A112 112 0 0 1 97 56z" fill="#e8472f"/><path d="M0 0L97 56A112 112 0 0 1 0 112z" fill="#f6b400"/><path d="M0 0L0 112A112 112 0 0 1-97 56z" fill="#2eab4f"/><path d="M0 0L-97 56A112 112 0 0 1-97-56z" fill="#2f6fd1"/><path d="M0 0L-97-56A112 112 0 0 1 0-112z" fill="#e8472f"/>
+        <g font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="12" fill="#fff" text-anchor="middle"><text transform="rotate(-30) translate(0,-72)">Voucer PLN</text><text transform="rotate(30) translate(0,-72)">Ongkir 10%</text><text transform="rotate(90) translate(0,-72)">Ongkir 20%</text><text transform="rotate(150) translate(0,-72)">Gratis Ongkir</text><text transform="rotate(210) translate(0,-72)">Voucer PLN</text><text transform="rotate(270) translate(0,-72)">Ongkir 10%</text></g></g></g>
+        <circle cx="130" cy="130" r="22" fill="#fff" stroke="#e8472f" stroke-width="4"/><text x="130" y="135" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="12" fill="#e8472f">SPIN</text></svg></div>
+    <div class="btn">PUTAR SEKARANG!</div>
+    <div class="rs">🎉 Selamat! Gratis Ongkir</div>
+  </div>
+  <div class="a ph pop" style="left:1030px;--d:.55s">
+    <div class="gf">🎁</div><h4 style="margin-top:6px">Dapatkan Hadiah GRATIS!</h4><p>Putar roda keberuntungan setelah paket kamu sampai</p>
+    <div class="gl2"><span style="--k:0">Potongan Ongkir 10%</span><span style="--k:1">Potongan Ongkir 20%</span><span style="--k:2">Gratis Ongkir</span><span style="--k:3">Voucer PLN 20.000</span></div>
+    <div class="tk"><b>Dikirim</b><small>Paket dalam perjalanan</small></div>
+    <div class="pr"><i></i></div><div class="stg"><span>Dikemas</span><span>Dikirim</span><span>Dalam Kurir</span><span>Diterima</span></div>
+    <div class="cr2">🛵</div>
+    <div class="nt">Mohon HP tetap aktif ya kak. Paket COD, siapkan uangnya ya kak. 🙏</div>
+  </div>
+  <div class="a stp" style="top:210px;--i:0"><i>1</i><span>Pengunjung main game Spinwell, untuk dapatkan <b>voucer promo beli selanjutnya.</b></span></div>
+  <div class="a stp" style="top:430px;--i:1"><i>2</i><span>Kode sekali bisa dipakai saat <b>produk sudah sampai.</b></span></div>
+  <div class="a stp" style="top:650px;--i:2"><i>3</i><span><b>Kupon dibedain,</b> dan hadiah dibedain.</span></div>
+</section>
 
 </div></div>
 <button class="nav p" id="prev" aria-label="Slide sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button class="nav n" id="next" aria-label="Slide berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 <div id="bar"><i></i></div>
 <button id="fsb" type="button" aria-label="Layar penuh" title="Layar penuh (F)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Layar penuh</span></button>
-<div id="count" aria-live="polite">01 / 45</div>
+<div id="count" aria-live="polite">01 / 48</div>
 <div id="rot">Putar layar ke landscape untuk tampilan terbaik</div>
 <div id="hint">← → pindah slide · F layar penuh · klik elemen yang bisa diklik</div>
 <script>
@@ -2243,6 +2457,28 @@ steps.forEach(function(s,i){ s.addEventListener('click',function(){ seq++; setSt
 setStep(5,true);
 
 var hooks={
+  n2:{enter:function(tk){
+    var v=1284, c=0, vEl=document.getElementById('n2View'), cEl=document.getElementById('n2Cart'), tEl=document.getElementById('n2Toast'), pi=0;
+    function fm(n){return n.toLocaleString('id-ID');}
+    vEl.textContent=fm(v); cEl.textContent='0'; tEl.classList.remove('sh');
+    function tickV(){ if(tk!==token) return; v+=Math.round(Math.random()*9-3); vEl.textContent=fm(v); timers.push(setTimeout(tickV,900)); }
+    function addC(){ if(tk!==token) return; c++; cEl.textContent=c; var names=['PrimaGold 1 Box','PrimaGold 4 Box','PrimaGold 6 Box']; tEl.textContent='+1 '+names[pi]+' masuk keranjang'; tEl.classList.remove('sh'); void tEl.offsetWidth; tEl.classList.add('sh');
+      [0,1,2].forEach(function(i){document.getElementById('n2P'+i).classList.toggle('hl',i===pi);}); pi=(pi+1)%3; timers.push(setTimeout(addC,3600)); }
+    timers.push(setTimeout(tickV,900)); timers.push(setTimeout(addC,2200));
+  }},
+  n3:{enter:function(tk){
+    var base=[[1420,30,2.1],[1415,40,2.8],[1418,58,4.1]], vis=[], ord=[], i, ph=0;
+    function paint(){ for(i=0;i<3;i++){ document.getElementById('n3V'+i).textContent=vis[i].toLocaleString('id-ID'); document.getElementById('n3O'+i).textContent=ord[i]; var cv=ord[i]/vis[i]*100; document.getElementById('n3C'+i).textContent='CVR '+cv.toFixed(1).replace('.',',')+'%'; document.getElementById('n3B'+i).style.width=Math.min(100,cv/5*100)+'%'; document.getElementById('n3C'+i).style.color=cv>=3.5?'#157a36':(cv>=2.5?'#d9701a':'#e8472f'); } }
+    function reset(){ vis=base.map(function(b){return b[0]}); ord=base.map(function(b){return b[1]}); for(i=0;i<3;i++) document.getElementById('n3L'+i).classList.remove('win','lose'); ph=0; paint(); }
+    reset();
+    function tick(){ if(tk!==token) return; ph++;
+      for(i=0;i<3;i++){ if(ph>16 && i===0) continue; var add=1+Math.floor(Math.random()*3); vis[i]+=add; for(var k=0;k<add;k++) if(Math.random()<base[i][2]/100*1.2) ord[i]++; }
+      paint();
+      if(ph===16){ document.getElementById('n3L0').classList.add('lose'); document.getElementById('n3L2').classList.add('win'); }
+      if(ph>=36){ reset(); }
+      timers.push(setTimeout(tick,600)); }
+    timers.push(setTimeout(tick,1500));
+  }},
   lap:{enter:function(tk){
     var NS='http://www.w3.org/2000/svg', $=function(i){return document.getElementById(i)};
     var SRC=[['Shopee','#ff7a3a',41.2],['TikTok','#ff7a95',28.6],['Lazada','#9a7be0',12.7],['Tokopedia','#3ec97a',8.9],['Website','#4b9bf5',5.4],['Lainnya','#8b9a90',3.2]];
@@ -2414,7 +2650,7 @@ go(fromHash(),1);
 </button>
 <div id="menuOverlay" style="display:none;position:fixed;inset:0;background:rgba(4,17,11,.92);z-index:30;overflow:auto;padding:40px 60px">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
-    <div style="font:700 28px/1 var(--display)">Menu Slide (44)</div>
+    <div style="font:700 28px/1 var(--display)">Menu Slide (48)</div>
     <button onclick="document.getElementById('menuOverlay').style.display='none'" style="background:var(--lime);color:#04110b;border:0;padding:10px 20px;border-radius:999px;font-weight:700;cursor:pointer">Tutup</button>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
@@ -2550,6 +2786,18 @@ go(fromHash(),1);
     </div><div class="menu-card" onclick="jumpTo(43);closeMenu()">
       <div class="num">44</div>
       <div class="ttl">Dashboard Adsy: peta omset real-time.</div>
+    </div><div class="menu-card" onclick="jumpTo(44);closeMenu()">
+      <div class="num">45</div>
+      <div class="ttl">Sistem yang akan dibikin setelah ini:</div>
+    </div><div class="menu-card" onclick="jumpTo(45);closeMenu()">
+      <div class="num">46</div>
+      <div class="ttl">Live di website sendiri.</div>
+    </div><div class="menu-card" onclick="jumpTo(46);closeMenu()">
+      <div class="num">47</div>
+      <div class="ttl">Split test landing page.</div>
+    </div><div class="menu-card" onclick="jumpTo(47);closeMenu()">
+      <div class="num">48</div>
+      <div class="ttl">Game Spinwell: agar RO naik dan RTS turun.</div>
     </div>
   </div>
 </div>
