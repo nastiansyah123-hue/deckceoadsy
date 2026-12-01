@@ -2377,6 +2377,9 @@ function fs(){
 document.getElementById("fsb").addEventListener("click",function(e){e.stopPropagation();fs();this.blur();});
 function dismissHint(){ hint.classList.add('gone'); }
 addEventListener('keydown',function(e){
+  // Ignore presentation keys while login gate is visible
+  var gate = document.getElementById('loginGate');
+  if(gate && gate.style.display !== 'none') return;
   if(e.metaKey||e.ctrlKey||e.altKey) return;
   var inBtn=e.target&&e.target.closest&&e.target.closest('[data-clicky]');
   var k=e.key;
