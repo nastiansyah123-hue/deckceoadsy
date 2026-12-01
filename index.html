@@ -135,15 +135,21 @@ body.lightslide .nav.n{background:linear-gradient(270deg,rgba(0,0,0,.08),transpa
     <h1 style="font-size:40px;font-weight:800;margin-bottom:8px">Halo, <span id="userName"></span></h1>
     <p style="color:var(--mute);margin-bottom:32px">Pilih materi presentasi yang ingin dibuka.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
-      <div onclick="enterPresentation()" style="background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--lime)'" onmouseout="this.style.borderColor='var(--line)'">
-        <div style="height:160px;background:linear-gradient(135deg,#0b2a1b,#04110b);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)">
-          <div style="text-align:center;color:var(--lime);font-weight:800;font-size:28px;letter-spacing:-.02em">GROWTH<br><span style="font-size:18px;font-weight:600;color:var(--ink)">ADSY TEAM</span></div>
+      <div onclick="enterPresentation()" style="background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:all .2s;aspect-ratio:1/1;display:flex;flex-direction:column" onmouseover="this.style.borderColor='var(--lime)'" onmouseout="this.style.borderColor='var(--line)'">
+        <div style="flex:1;background:radial-gradient(600px 300px at 80% -10%,rgba(43,196,116,.3),transparent 60%),linear-gradient(160deg,#04110b,#0a2417);display:flex;align-items:center;justify-content:center;position:relative;min-height:180px">
+          <div style="text-align:center;padding:20px">
+            <div style="font:700 12px/1 var(--mono);letter-spacing:.18em;color:var(--lime);margin-bottom:10px">STRATEGI GROWTH</div>
+            <div style="font-size:32px;font-weight:800;line-height:1.05;color:var(--ink)">Growth<br><span style="color:var(--lime)">Adsy Team</span></div>
+          </div>
         </div>
-        <div style="padding:22px 24px 26px">
-          <div style="font-size:12px;color:var(--lime);font-weight:700;letter-spacing:.12em;margin-bottom:8px">PRESENTASI</div>
-          <h3 style="font-size:24px;font-weight:800;margin-bottom:6px">Growth Adsy Team</h3>
-          <div style="color:var(--mute);font-size:14px;margin-bottom:14px">Afif Alam Naftiansyah · Adsy Team</div>
-          <div style="display:inline-block;background:rgba(155,224,44,.15);color:var(--lime);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700">BUKA</div>
+        <div style="padding:18px 20px 20px;background:rgba(0,0,0,.25)">
+          <div style="font-size:11px;color:var(--lime);font-weight:700;letter-spacing:.12em;margin-bottom:4px">PRESENTASI</div>
+          <h3 style="font-size:20px;font-weight:800;margin-bottom:4px">Growth Adsy Team</h3>
+          <div style="color:var(--mute);font-size:13px;margin-bottom:10px">Afif Alam Naftiansyah · Adsy Team</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-size:12px;color:var(--mute)">44 slide</div>
+            <div style="background:rgba(155,224,44,.15);color:var(--lime);padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700">BUKA</div>
+          </div>
         </div>
       </div>
     </div>
