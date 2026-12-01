@@ -119,6 +119,59 @@ body.lightslide .nav.n{background:linear-gradient(270deg,rgba(0,0,0,.08),transpa
 </style>
 </head>
 <body>
+
+<!-- LOGIN + MENU GATE -->
+<div id="loginGate" style="position:fixed;inset:0;background:#04110b;z-index:100;display:flex;align-items:center;justify-content:center;font-family:var(--display)">
+  <div id="loginForm" style="width:100%;max-width:480px;padding:40px 32px;text-align:center">
+    <div style="font:700 14px/1 var(--mono);letter-spacing:.2em;color:var(--lime);margin-bottom:16px">DECK HEGEMONI</div>
+    <h1 style="font-size:42px;font-weight:800;margin-bottom:12px">Materi Presentasi</h1>
+    <p style="color:var(--mute);font-size:18px;margin-bottom:32px">Presentasi Afif Alam Naftiansyah<br>Adsy Team</p>
+    <div style="text-align:left;margin-bottom:8px;font-size:15px;color:var(--mute)">Nama</div>
+    <input id="nameInput" type="text" placeholder="Masukkan nama kamu" style="width:100%;padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-size:18px;outline:none;margin-bottom:20px">
+    <button onclick="doLogin()" style="width:100%;padding:16px;border-radius:12px;background:var(--lime);color:#04110b;font-weight:800;font-size:18px;border:0;cursor:pointer">Lanjut</button>
+  </div>
+  <div id="menuGate" style="display:none;width:100%;max-width:1100px;padding:40px">
+    <div style="font:700 14px/1 var(--mono);letter-spacing:.2em;color:var(--lime);margin-bottom:8px">DECK HEGEMONI</div>
+    <h1 style="font-size:40px;font-weight:800;margin-bottom:8px">Halo, <span id="userName"></span></h1>
+    <p style="color:var(--mute);margin-bottom:32px">Pilih materi presentasi yang ingin dibuka.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+      <div onclick="enterPresentation()" style="background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--lime)'" onmouseout="this.style.borderColor='var(--line)'">
+        <div style="font-size:13px;color:var(--lime);font-weight:700;letter-spacing:.1em;margin-bottom:12px">PRESENTASI</div>
+        <h3 style="font-size:26px;font-weight:800;margin-bottom:8px">Strategi Growth<br>E-Commerce</h3>
+        <div style="color:var(--mute);font-size:15px">Afif Alam Naftiansyah · Adsy Team</div>
+        <div style="margin-top:20px;display:inline-block;background:rgba(155,224,44,.15);color:var(--lime);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700">BUKA</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function doLogin(){
+  var name = document.getElementById('nameInput').value.trim();
+  if(!name){ alert('Isi nama dulu ya'); return; }
+  document.getElementById('userName').textContent = name;
+  document.getElementById('loginForm').style.display = 'none';
+  document.getElementById('menuGate').style.display = 'block';
+  try{ localStorage.setItem('presName', name); }catch(e){}
+}
+function enterPresentation(){
+  document.getElementById('loginGate').style.display = 'none';
+  // start presentation from first slide
+  if(typeof go === 'function') go(0);
+  else if(window.go) window.go(0);
+  else location.hash = '#slide-1';
+}
+// auto-fill if previously logged
+(function(){
+  try{
+    var n = localStorage.getItem('presName');
+    if(n) document.getElementById('nameInput').value = n;
+  }catch(e){}
+})();
+document.getElementById('nameInput').addEventListener('keydown', function(e){
+  if(e.key === 'Enter') doLogin();
+});
+</script>
+
 <div id="viewport"><div id="stage">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.3c3 .2 5 2.2 5 5.7"/></symbol>
