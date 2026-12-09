@@ -121,7 +121,7 @@ body.lightslide .nav.n{background:linear-gradient(270deg,rgba(0,0,0,.08),transpa
 <body>
 
 <!-- LOGIN + MENU GATE -->
-<div id="loginGate" style="position:fixed;inset:0;background:#04110b;z-index:100;display:flex;align-items:center;justify-content:center;font-family:var(--display)">
+<div id="loginGate" style="position:fixed;inset:0;background:#04110b;z-index:100;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;font-family:var(--display)">
   <div id="loginForm" style="width:100%;max-width:480px;padding:40px 32px;text-align:center">
     <div style="font:700 14px/1 var(--mono);letter-spacing:.2em;color:var(--lime);margin-bottom:16px">DECK ADSY TEAM INDONESIA</div>
     <h1 style="font-size:42px;font-weight:800;margin-bottom:12px">Materi Presentasi</h1>
@@ -130,7 +130,7 @@ body.lightslide .nav.n{background:linear-gradient(270deg,rgba(0,0,0,.08),transpa
     <input id="nameInput" type="text" placeholder="Masukkan nama kamu" style="width:100%;padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-size:18px;outline:none;margin-bottom:20px">
     <button onclick="doLogin()" style="width:100%;padding:16px;border-radius:12px;background:var(--lime);color:#04110b;font-weight:800;font-size:18px;border:0;cursor:pointer">Lanjut</button>
   </div>
-  <div id="menuGate" style="display:none;width:100%;max-width:1500px;padding:40px">
+  <div id="menuGate" style="display:none;width:100%;max-width:1840px;padding:40px;margin:auto">
     <div style="font:700 14px/1 var(--mono);letter-spacing:.2em;color:var(--lime);margin-bottom:8px">DECK ADSY TEAM INDONESIA</div>
     <h1 style="font-size:40px;font-weight:800;margin-bottom:8px">Halo, <span id="userName"></span></h1>
     <p style="color:var(--mute);margin-bottom:32px">Pilih materi presentasi yang ingin dibuka.</p>
