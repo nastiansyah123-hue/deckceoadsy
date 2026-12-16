@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harga Jual 2027 | Adsy Team</title>
+  <style>
+    :root{color-scheme:dark;--ink:#edf6ee;--muted:#b1c7b6;--green:#a7eb54;--dark:#07130d;--panel:#112b1d;--line:#315841;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;font-family:system-ui,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--dark);color:var(--ink);font-variant-numeric:tabular-nums}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    button:disabled{opacity:.5;cursor:default}
+    button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+    #presentation{min-height:100dvh;display:grid;place-items:center;background:var(--dark)}
+    #presentation:fullscreen{width:100%;height:100%}
+    .stage{width:min(100vw,calc(100dvh * 16 / 9));aspect-ratio:16/9;container-type:inline-size;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;background:radial-gradient(ellipse at 93% 0%,#1b4228,transparent 61%),linear-gradient(145deg,#091b12,#102b1d)}
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:1.1cqw 3cqw}
+    .controls{display:flex;align-items:center;gap:8px}
+    .button{border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font-weight:700;padding:.59em .85em;font-size:max(11px,1cqw);white-space:nowrap}
+    .button:hover:not(:disabled){border-color:var(--green)}
+    .primary{background:var(--green);color:#101b0b;border-color:var(--green)}
+    .brand{border:0;padding:0;background:none;color:var(--muted);font:700 max(11px,1.02cqw) var(--mono);letter-spacing:.08em;text-align:left}
+    .number{color:var(--green);font:700 max(11px,.9cqw) var(--mono)}
+    #slide-area{min-height:0;overflow:auto}
+    .slide{min-height:100%;padding:2cqw 4.7cqw;display:flex;flex-direction:column;justify-content:center}
+    .eyebrow{color:var(--green);font:700 1.07cqw/1.4 var(--mono);letter-spacing:.15em;text-transform:uppercase;margin:0 0 .85cqw}
+    .slide h1{font-size:3.65cqw;line-height:1.08;letter-spacing:-.047em;margin:0;text-wrap:balance}
+    .slide h1:focus{outline:none}
+    .cover .eyebrow{margin-bottom:1.2cqw}
+    .cover h1{font-size:8.7cqw;line-height:.94;letter-spacing:-.08em}
+    .cover h1 span{display:block;color:var(--green)}
+    .cover{position:relative;isolation:isolate;padding-inline:7.5cqw;overflow:hidden}
+    .cover::after{content:"";position:absolute;z-index:-1;right:-8cqw;top:-19cqw;width:65cqw;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 4.7cqw,rgba(167,235,84,.1) 4.72cqw 4.8cqw);mask-image:linear-gradient(125deg,transparent,#000)}
+    .cover .overview{color:var(--muted);font-size:1.55cqw;margin:1.8cqw 0}
+    .cover .button{align-self:flex-start;font-size:max(12px,1.2cqw)}
+    .tables{display:grid;grid-template-columns:minmax(0,2.05fr) minmax(0,1fr);align-items:start;gap:1.55cqw;margin-top:1.45cqw}
+    .table-card{min-width:0;border:1px solid var(--line);border-radius:.92cqw;overflow:hidden;background:#11271b}
+    .table-card h2{font-size:1.3cqw;margin:0;padding:.85cqw 1cqw;background:#1b3927;color:var(--green)}
+    table{width:100%;border-collapse:collapse;font-size:1.05cqw;text-align:left;line-height:1.3}
+    th,td{padding:.62cqw .75cqw;border-top:1px solid #294a35}
+    thead th{font-size:.81em;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+    tbody tr:nth-child(even){background:#163122}
+    tbody th{font-weight:650}
+    .money{white-space:nowrap}
+    td.main-price{font-weight:760;color:#e8ffc9}
+    td.empty{color:#8ba694}
+    .compact th,.compact td{padding-block:.44cqw}
+    dialog{width:min(580px,calc(100% - 26px));max-height:85dvh;padding:20px;color:var(--ink);background:#11291c;border:1px solid var(--line);border-radius:16px}
+    dialog::backdrop{background:rgba(4,12,7,.83)}
+    dialog h2{margin:0;font-size:24px}
+    .menu-title{display:flex;align-items:center;justify-content:space-between;gap:14px}
+    dialog input{width:100%;padding:11px;border-radius:8px;background:#071910;color:var(--ink);border:1px solid var(--line);margin:14px 0}
+    .product-list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+    .product-list button{width:100%;padding:10px 12px;text-align:left;font-size:14px;white-space:normal}
+    .product-list button[aria-current]{color:var(--green);border-color:var(--green)}
+    #no-products{color:var(--muted)}
+    #screen-status{position:fixed;bottom:60px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--panel);z-index:2}
+    #screen-status:empty{display:none}
+    @media (prefers-reduced-motion:no-preference){
+      .slide{animation:arrive .42s cubic-bezier(.2,.75,.2,1) both}
+      .table-card{animation:reveal .43s .10s cubic-bezier(.2,.75,.2,1) both}
+      .table-card+ .table-card{animation-delay:.17s}
+    }
+    @keyframes arrive{from{opacity:0;transform:translateX(var(--direction,2%))}to{opacity:1;transform:none}}
+    @keyframes reveal{from{opacity:0;transform:translateY(.85cqw)}to{opacity:1;transform:none}}
+    @media(orientation:portrait){
+      .stage{width:100%;height:100dvh;aspect-ratio:auto}
+      .bar{padding:10px}
+      .button{padding:8px}
+      .slide{justify-content:flex-start;padding:24px 14px}
+      .cover{justify-content:center;padding-inline:22px}
+      .eyebrow{font-size:11px;margin-bottom:8px}
+      .slide h1{font-size:clamp(26px,8cqw,45px)}
+      .cover h1{font-size:clamp(48px,13cqw,72px)}
+      .cover .overview{font-size:15px;margin:18px 0}
+      .tables{grid-template-columns:1fr;gap:14px;margin-top:18px}
+      .table-card{border-radius:10px}
+      .table-card h2{font-size:15px;padding:10px}
+      table{font-size:clamp(11px,3cqw,15px)}
+      th,td,.compact th,.compact td{padding:7px 5px}
+      .money{white-space:normal;overflow-wrap:anywhere}
+    }
+  </style>
+</head>
+<body>
+  <main id="presentation">
+    <div class="stage">
+      <header class="bar">
+        <button class="brand" id="home" type="button" aria-label="Kembali ke slide pembuka">ADSY TEAM</button>
+        <div class="controls">
+          <button class="button" id="fullscreen" type="button" aria-pressed="false">Layar penuh</button>
+          <button class="button primary" id="open-menu" type="button" aria-haspopup="dialog">Menu Produk</button>
+        </div>
+      </header>
+      <div id="slide-area"></div>
+      <footer class="bar">
+        <span class="number" id="position" role="status"></span>
+        <div class="controls">
+          <button class="button" id="previous" type="button">Sebelumnya</button>
+          <button class="button primary" id="next" type="button">Berikutnya</button>
+        </div>
+      </footer>
+    </div>
+    <p id="screen-status" role="status"></p>
+    <dialog id="product-menu" aria-labelledby="menu-heading">
+      <div class="menu-title">
+        <h2 id="menu-heading">Menu Produk</h2>
+        <form method="dialog"><button class="button" type="submit">Tutup</button></form>
+      </div>
+      <input id="search" type="search" placeholder="Cari nama produk" aria-label="Cari nama produk" autofocus>
+      <p id="no-products" role="status" hidden>Produk yang dicari belum ditemukan.</p>
+      <ul class="product-list" id="product-list"></ul>
+    </dialog>
+  </main>
+  <template id="cover">
+    <article class="slide cover">
+      <p class="eyebrow">Adsy Team</p>
+      <h1 tabindex="-1">Harga Jual <span>2027</span></h1>
+      <p class="overview">Harga paket, harga grosir, add-on, dan subsidi ongkir.</p>
+      <button class="button primary" type="button">Lihat produk</button>
+    </article>
+  </template>
+  <script id="price-data" type="application/json">[{"name": "SUSU ETAWA PRIMAGOLD ORIGINAL", "rows": [["1", "Rp35.000,00", "Rp35.000", "", ""], ["2", "Rp69.000,00", "Rp34.500", "", ""], ["3", "Rp99.000,00", "Rp33.000", "", ""], ["4", "Rp115.000,00", "Rp28.750", "", ""], ["5", "Rp140.000,00", "Rp28.000", "", ""], ["6", "Rp165.000,00", "Rp27.500", "", ""], ["7", "Rp185.000,00", "Rp26.429", "", ""], ["8", "Rp200.000,00", "Rp25.000", "", ""], ["9", "Rp220.000,00", "Rp24.444", "", ""], ["10", "Rp240.000,00", "Rp24.000", "", ""], ["10 - 100", "", "Rp24.000", "", ""], ["101 - 1000", "", "Rp20.000", "", ""], ["1001 - 5000", "", "Rp19.000", "", ""], [">5001", "", "Rp18.000", "", ""]]}, {"name": "MADU HERBAPIL", "rows": [["1", "Rp120.000,00", "Rp120.000", "", "Rp10.000"], ["2", "Rp230.000,00", "Rp115.000", "Minyak Sereh", "Rp15.000"], ["3", "Rp300.000,00", "Rp100.000", "Minyak Sereh", "Rp15.000"], ["4 - 9", "", "Rp100.000", "", ""], ["10 - 100", "", "Rp85.000", "", ""], ["101 - 500", "", "Rp80.000", "", ""], ["501 - 1000", "", "Rp75.000", "", ""], ["1001 - 1500", "", "Rp70.000", "", ""], ["1501 - 2000", "", "Rp65.000", "", ""], [">2001", "", "Rp60.000", "", ""]]}, {"name": "KAPSUL MAKSIR", "rows": [["1", "Rp75.000,00", "Rp75.000", "", "Rp0"], ["2", "Rp150.000,00", "Rp75.000", "", "15,00%"], ["3", "Rp199.000,00", "Rp66.333", "Salep Oiri", "30,00%"], ["4 - 9", "", "Rp55.000", "", ""], ["10 - 100", "", "Rp50.000", "", ""], ["101 - 500", "", "Rp45.000", "", ""], ["501 - 1000", "", "Rp43.000", "", ""], ["1001 - 1500", "", "Rp40.000", "", ""], ["1501 - 2000", "", "Rp37.000", "", ""], [">2001", "", "Rp35.000", "", ""]]}, {"name": "SUSU ETAWA PRIMAGOLD JAHE", "rows": [["1", "Rp49.000,00", "Rp49.000", "", ""], ["2", "Rp89.000,00", "Rp44.500", "", ""], ["3", "Rp110.000,00", "Rp36.667", "", ""], ["4", "Rp125.000,00", "Rp31.250", "", ""], ["5", "Rp150.000,00", "Rp30.000", "", ""], ["6", "Rp175.000,00", "Rp29.167", "", ""], ["7", "Rp195.000,00", "Rp27.857", "", ""], ["8", "Rp230.000,00", "Rp28.750", "", ""], ["9", "Rp240.000,00", "Rp26.667", "", ""], ["10", "Rp260.000,00", "Rp26.000", "", ""], ["10 - 100", "", "Rp25.000", "", ""], ["101 - 1000", "", "Rp23.000", "", ""], ["1001 - 5000", "", "Rp21.500", "", ""], [">5001", "", "Rp20.000", "", ""]]}, {"name": "KAPSUL JAWARA", "rows": [["1", "Rp79.000,00", "Rp79.000", "", "Rp0"], ["2", "Rp150.000,00", "Rp75.000", "1 Sachet Koikohi", "15,00%"], ["3", "Rp215.000,00", "Rp71.667", "2 Sachet Koikohi", "30,00%"], ["4 - 9", "", "Rp70.000", "", ""], ["10 - 100", "", "Rp67.000", "", ""], ["101 - 500", "", "Rp65.000", "", ""], ["501 - 1000", "", "Rp60.000", "", ""], ["1001 - 1500", "", "Rp55.000", "", ""], ["1501 - 2000", "", "Rp50.000", "", ""], [">2001", "", "Rp45.000", "", ""]]}, {"name": "SALEP OIRI", "rows": [["1", "Rp90.000,00", "Rp90.000", "", "Rp0"], ["2", "Rp180.000,00", "Rp90.000", "1 Spatula", "15,00%"], ["3", "Rp261.000,00", "Rp87.000", "1 Kapsul Maksir", "30,00%"], ["4 - 9", "", "Rp80.000", "", ""], ["10 - 100", "", "Rp77.000", "", ""], ["101 - 500", "", "Rp75.000", "", ""], ["501 - 1000", "", "Rp70.000", "", ""], ["1001 - 1500", "", "Rp65.000", "", ""], ["1501 - 2000", "", "Rp60.000", "", ""], [">2001", "", "Rp55.000", "", ""]]}, {"name": "KAPSUL NUMATA", "rows": [["1", "Rp99.000,00", "Rp99.000", "", "Rp0"], ["2", "Rp190.000,00", "Rp95.000", "", "15,00%"], ["3", "Rp270.000,00", "Rp90.000", "", "30,00%"], ["4 - 9", "", "Rp80.000", "", ""], ["10 - 100", "", "Rp77.000", "", ""], ["101 - 500", "", "Rp75.000", "", ""], ["501 - 1000", "", "Rp70.000", "", ""], ["1001 - 1500", "", "Rp65.000", "", ""], ["1501 - 2000", "", "Rp60.000", "", ""], [">2001", "", "Rp55.000", "", ""]]}, {"name": "SALEP YOUZHI CREAM", "rows": [["1", "Rp75.000,00", "Rp75.000", "", "Rp0"], ["2", "Rp150.000,00", "Rp75.000", "1 Spatula", "15,00%"], ["3", "Rp210.000,00", "Rp70.000", "1 Spatula", "30,00%"], ["4 - 9", "", "Rp75.000", "", ""], ["10 - 100", "", "Rp70.000", "", ""], ["101 - 500", "", "Rp65.000", "", ""], ["501 - 1000", "", "Rp60.000", "", ""], ["1001 - 1500", "", "Rp57.000", "", ""], ["1501 - 2000", "", "Rp55.000", "", ""], [">2001", "", "Rp50.000", "", ""]]}, {"name": "SALEP YOUZHI TUBE", "rows": [["1", "Rp109.000,00", "Rp109.000", "", "Rp0"], ["2", "Rp199.000,00", "Rp99.500", "", "15,00%"], ["3", "Rp285.000,00", "Rp95.000", "", "30,00%"], ["4 - 9", "", "Rp80.000", "", ""], ["10 - 100", "", "Rp77.000", "", ""], ["101 - 500", "", "Rp75.000", "", ""], ["501 - 1000", "", "Rp70.000", "", ""], ["1001 - 1500", "", "Rp65.000", "", ""], ["1501 - 2000", "", "Rp60.000", "", ""], [">2001", "", "Rp55.000", "", ""]]}, {"name": "SUSU ETAWA MOMTAZA", "rows": [["1", "Rp55.000,00", "Rp55.000", "", ""], ["2", "Rp99.000,00", "Rp49.500", "", "10,00%"], ["3", "Rp145.000,00", "Rp48.333", "", "10,00%"], ["4", "Rp185.000,00", "Rp46.250", "", "25,00%"], ["5", "Rp225.000,00", "Rp45.000", "", "30,00%"], ["6", "Rp250.000,00", "Rp41.667", "", ""], ["7", "Rp275.000,00", "Rp39.286", "", ""], ["8", "Rp300.000,00", "Rp37.500", "", ""], ["9", "Rp325.000,00", "Rp36.111", "", ""], ["10", "Rp355.000,00", "Rp35.500", "", ""], ["10 - 100", "", "Rp32.500", "", ""], ["101 - 1000", "", "Rp30.000", "", ""], ["1001 - 5000", "", "Rp27.000", "", ""], [">5001", "", "Rp25.000", "", ""]]}, {"name": "MISOHWA", "rows": [["1", "Rp59.000,00", "Rp59.000", "", "Rp0"], ["2", "Rp115.000,00", "Rp57.500", "1 Masker Wajah", "Rp0"], ["3", "Rp169.000,00", "Rp56.333", "2 Masker Wajah", "30,00%"], ["4 - 9", "", "Rp55.000", "", ""], ["10 - 100", "", "Rp53.500", "", ""], ["101 - 500", "", "Rp50.000", "", ""], ["501 - 1000", "", "Rp47.000", "", ""], ["1001 - 1500", "", "Rp45.000", "", ""], ["1501 - 2000", "", "Rp43.000", "", ""], [">2001", "", "Rp40.000", "", ""]]}, {"name": "SERUM NOTELLI", "rows": [["1", "Rp79.000,00", "Rp79.000", "", "Rp0"], ["2", "Rp139.000,00", "Rp69.500", "1 Sisir Lipat", "15,00%"], ["3", "Rp199.000,00", "Rp66.333", "2 Sisir Lipat", "30,00%"], ["4 - 9", "", "Rp65.000", "", ""], ["10 - 100", "", "Rp63.500", "", ""], ["101 - 500", "", "Rp60.000", "", ""], ["501 - 1000", "", "Rp57.000", "", ""], ["1001 - 1500", "", "Rp55.000", "", ""], ["1501 - 2000", "", "Rp50.000", "", ""], [">2001", "", "Rp45.000", "", ""]]}, {"name": "TEH NORADIX", "rows": [["1", "Rp39.000,00", "Rp39.000", "", "Rp0"], ["2", "Rp77.000,00", "Rp38.500", "", "Rp0"], ["3", "Rp115.000,00", "Rp38.333", "", "10,00%"], ["4", "Rp150.000,00", "Rp37.500", "", "25,00%"], ["5", "Rp185.000,00", "Rp37.000", "", "30,00%"], ["6 - 10", "", "Rp35.000", "", ""], ["101 - 1000", "", "Rp33.000", "", ""], ["1001 - 5000", "", "Rp30.000", "", ""], [">5001", "", "Rp25.000", "", ""]]}, {"name": "TEH BAJAKAH", "rows": [["1", "Rp49.000,00", "Rp49.000", "", "Rp0"], ["2", "Rp97.000,00", "Rp48.500", "", "Rp0"], ["3", "Rp139.000,00", "Rp46.333", "", "10,00%"], ["4", "Rp149.000,00", "Rp37.250", "", "25,00%"], ["5", "Rp179.000,00", "Rp35.800", "", "30,00%"], ["6 - 10", "", "Rp35.000", "", ""], ["101 - 1000", "", "Rp33.000", "", ""], ["1001 - 5000", "", "Rp30.000", "", ""], [">5001", "", "Rp25.000", "", ""]]}, {"name": "SHAMPO ONAIRE", "rows": [["1", "Rp139.000,00", "Rp139.000", "", "Rp0"], ["2", "Rp269.000,00", "Rp134.500", "", "15,00%"], ["3", "Rp379.000,00", "Rp126.333", "", "30,00%"], ["4 - 9", "", "Rp120.000", "", ""], ["10 - 100", "", "Rp115.000", "", ""], ["101 - 500", "", "Rp110.000", "", ""], ["501 - 1000", "", "Rp105.000", "", ""], ["1001 - 1500", "", "Rp100.000", "", ""], ["1501 - 2000", "", "Rp95.000", "", ""], [">2001", "", "Rp90.000", "", ""]]}, {"name": "KOPI KOIKOHI", "rows": [["1", "Rp129.000,00", "Rp129.000", "", "Rp0"], ["2", "Rp258.000,00", "Rp129.000", "1 Kapsul Jawara", "15,00%"], ["3", "Rp385.000,00", "Rp128.333", "2 Kapsul Jawara", "30,00%"], ["4 - 9", "", "Rp120.000", "", ""], ["10 - 100", "", "Rp115.000", "", ""], ["101 - 500", "", "Rp110.000", "", ""], ["501 - 1000", "", "Rp105.000", "", ""], ["1001 - 1500", "", "Rp100.000", "", ""], ["1501 - 2000", "", "Rp95.000", "", ""], [">2001", "", "Rp90.000", "", ""]]}, {"name": "MADU MR PRIMA", "rows": [["1", "Rp199.000,00", "Rp199.000", "1 Kapsul Jawara", "15,00%"], ["2", "Rp390.000,00", "Rp195.000", "1 Kapsul Jawara +1 Kopi koikohi", "30,00%"], ["3 - 9", "", "Rp120.000", "", ""], ["10 - 100", "", "Rp115.000", "", ""], ["101 - 500", "", "Rp110.000", "", ""], ["501 - 1000", "", "Rp105.000", "", ""], ["1001 - 1500", "", "Rp100.000", "", ""], ["1501 - 2000", "", "Rp95.000", "", ""], [">2001", "", "Rp90.000", "", ""]]}]</script>
+  <script>
+    (() => {
+      const byId = (id) => document.getElementById(id);
+      const products = JSON.parse(byId('price-data').textContent);
+      const presentation = byId('presentation');
+      const area = byId('slide-area');
+      const position = byId('position');
+      const previous = byId('previous');
+      const next = byId('next');
+      const menu = byId('product-menu');
+      const search = byId('search');
+      const productList = byId('product-list');
+      const fullscreen = byId('fullscreen');
+      const screenStatus = byId('screen-status');
+      let current = 0;
+
+      function makeTable(title, headers, rows, primaryIndex) {
+        const card = document.createElement('section');
+        card.className = 'table-card';
+        const heading = document.createElement('h2');
+        heading.textContent = title;
+        const table = document.createElement('table');
+        table.setAttribute('aria-label', title);
+        table.classList.toggle('compact', rows.length > 7);
+        const header = table.createTHead().insertRow();
+        headers.forEach((value) => {
+          const cell = document.createElement('th');
+          cell.scope = 'col';
+          cell.textContent = value;
+          header.append(cell);
+        });
+        const body = table.createTBody();
+        for (const row of rows) {
+          const tr = body.insertRow();
+          row.forEach((value, index) => {
+            const cell = document.createElement(index === 0 ? 'th' : 'td');
+            if (index === 0) cell.scope = 'row';
+            cell.textContent = value || '—';
+            cell.classList.toggle('empty', !value);
+            cell.classList.toggle('money', value.startsWith('Rp'));
+            cell.classList.toggle('main-price', index === primaryIndex && Boolean(value));
+            tr.append(cell);
+          });
+        }
+        card.append(heading, table);
+        return card;
+      }
+
+      function makeProductSlide(product) {
+        const article = document.createElement('article');
+        article.className = 'slide';
+        const category = document.createElement('p');
+        category.className = 'eyebrow';
+        category.textContent = 'Harga Jual 2027';
+        const title = document.createElement('h1');
+        title.textContent = product.name;
+        title.tabIndex = -1;
+        const tables = document.createElement('div');
+        tables.className = 'tables';
+        const packages = product.rows.filter((row) => row[1]);
+        const wholesale = product.rows.filter((row) => !row[1]);
+        if (packages.length) {
+          tables.append(makeTable('Harga paket', ['Unit', 'Harga jual', 'Per unit', 'Add-on', 'Subsidi ongkir'], packages, 1));
+        }
+        if (wholesale.length) {
+          const columns = [[1, 'Harga jual'], [2, 'Per unit'], [3, 'Add-on'], [4, 'Subsidi ongkir']]
+            .filter(([index]) => wholesale.some((row) => row[index]));
+          tables.append(makeTable(
+            'Harga grosir', ['Jumlah unit', ...columns.map(([, label]) => label)],
+            wholesale.map((row) => [row[0], ...columns.map(([index]) => row[index])]), 1
+          ));
+        }
+        article.append(category, title, tables);
+        return article;
+      }
+
+      function showSlide(index, focus = true) {
+        if (index < 0 || index > products.length) return;
+        const direction = index < current ? '-2%' : '2%';
+        current = index;
+        const slide = index ? makeProductSlide(products[index - 1]) : byId('cover').content.firstElementChild.cloneNode(true);
+        if (!index) slide.querySelector('button').addEventListener('click', openMenu);
+        slide.style.setProperty('--direction', direction);
+        area.replaceChildren(slide);
+        area.scrollTop = 0;
+        position.textContent = `Slide ${index + 1} / ${products.length + 1}`;
+        previous.disabled = index === 0;
+        next.disabled = index === products.length;
+        if (focus) slide.querySelector('h1').focus({preventScroll: true});
+      }
+
+      function filterMenu() {
+        const term = search.value.toLocaleLowerCase('id').trim();
+        productList.replaceChildren();
+        products.forEach(({name}, i) => {
+          if (!name.toLocaleLowerCase('id').includes(term)) return;
+          const li = document.createElement('li');
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'button';
+          button.textContent = name;
+          if (current === i + 1) button.setAttribute('aria-current', 'step');
+          button.addEventListener('click', () => {
+            menu.close();
+            showSlide(i + 1);
+          });
+          li.append(button);
+          productList.append(li);
+        });
+        byId('no-products').hidden = productList.childElementCount > 0;
+      }
+
+      function openMenu() {
+        search.value = '';
+        filterMenu();
+        menu.showModal();
+      }
+
+      function updateFullscreen() {
+        const active = document.fullscreenElement === presentation;
+        fullscreen.textContent = active ? 'Keluar layar penuh' : 'Layar penuh';
+        fullscreen.setAttribute('aria-pressed', String(active));
+      }
+
+      fullscreen.addEventListener('click', async () => {
+        screenStatus.textContent = '';
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else await presentation.requestFullscreen();
+        } catch {
+          screenStatus.textContent = 'Mode layar penuh tidak tersedia di browser ini.';
+        }
+      });
+      document.addEventListener('fullscreenchange', updateFullscreen);
+      byId('home').addEventListener('click', () => showSlide(0));
+      byId('open-menu').addEventListener('click', openMenu);
+      search.addEventListener('input', filterMenu);
+      previous.addEventListener('click', () => showSlide(current - 1));
+      next.addEventListener('click', () => showSlide(current + 1));
+      document.addEventListener('keydown', (event) => {
+        if (menu.open || event.metaKey || event.altKey || event.ctrlKey) return;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          showSlide(current + (event.key === 'ArrowRight' ? 1 : -1));
+        }
+      });
+      showSlide(0, false);
+    })();
+  </script>
+</body>
+</html>
