@@ -211,7 +211,7 @@ body.lightslide .nav.n{background:linear-gradient(270deg,rgba(0,0,0,.08),transpa
 #portal h1{margin-bottom:clamp(18px,4vh,36px)}
 @keyframes adsySpeak{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:no-preference){#portal .speech{animation:adsySpeak .5s .08s cubic-bezier(.2,.85,.35,1.35) both}}
-@media(max-width:560px){#portal .speech{position:relative;right:auto;font-size:13px;padding:9px 14px}#portal .welcomeRow{gap:14px}}
+
 #portal .speech{white-space:nowrap}
 #portal .speech .glyph{display:inline-block;position:relative;white-space:pre}
 @keyframes adsyType{from{opacity:0}to{opacity:1}}
@@ -220,6 +220,19 @@ body.lightslide .nav.n{background:linear-gradient(270deg,rgba(0,0,0,.08),transpa
 @media(prefers-reduced-motion:no-preference){
 #portal .speech .glyph{animation:adsyType 1ms var(--at) both,adsyRipple 5.2s calc(5.2s + var(--at) * .55) ease-in-out infinite}
 #portal .speech .glyph:after{content:"";position:absolute;right:-2px;top:14%;height:74%;width:2px;background:#288843;opacity:0;animation:adsyCaret var(--hold,52ms) var(--at) steps(1) forwards}
+}
+@media(max-width:740px){
+#portal .welcomeRow{gap:12px; margin:0 auto 15px; -webkit-text-size-adjust:100%;text-size-adjust:100%}
+#portal .welcomeRow .adsyHello{height:auto;width:clamp(82px,26vw,112px);flex:none}
+#portal .speech{position:relative;right:auto;font:500 clamp(13px,3.7vw,15px)/1.45 system-ui,sans-serif;letter-spacing:normal;padding:10px 13px;border-radius:16px}
+#portal .speech:after{top:44%;right:-10px;width:12px}
+#portal .speech strong{font-weight:750;margin-bottom:1px}
+#portal .speech .glyph{animation:none}
+#portal .speech .glyph:after{display:none}
+#portal .speech [aria-hidden]{display:block}
+@media(prefers-reduced-motion:no-preference){
+#portal .speech .glyph{animation:adsyType 1ms var(--at) both}
+}
 }
 </style><div class="welcomeRow"><div class="speech"><span style="position:absolute;clip-path:inset(100%)">Selamat datang, semoga bermanfaat!</span><strong aria-hidden="true"><span class="glyph" style="--at:260ms">S</span><span class="glyph" style="--at:312ms">e</span><span class="glyph" style="--at:364ms">l</span><span class="glyph" style="--at:416ms">a</span><span class="glyph" style="--at:468ms">m</span><span class="glyph" style="--at:520ms">a</span><span class="glyph" style="--at:572ms">t</span><span class="glyph" style="--at:624ms"> </span><span class="glyph" style="--at:676ms">d</span><span class="glyph" style="--at:728ms">a</span><span class="glyph" style="--at:780ms">t</span><span class="glyph" style="--at:832ms">a</span><span class="glyph" style="--at:884ms">n</span><span class="glyph" style="--at:936ms">g</span><span class="glyph" style="--at:988ms;--hold:232ms">,</span></strong><span aria-hidden="true"><span class="glyph" style="--at:1220ms">s</span><span class="glyph" style="--at:1272ms">e</span><span class="glyph" style="--at:1324ms">m</span><span class="glyph" style="--at:1376ms">o</span><span class="glyph" style="--at:1428ms">g</span><span class="glyph" style="--at:1480ms">a</span><span class="glyph" style="--at:1532ms"> </span><span class="glyph" style="--at:1584ms">b</span><span class="glyph" style="--at:1636ms">e</span><span class="glyph" style="--at:1688ms">r</span><span class="glyph" style="--at:1740ms">m</span><span class="glyph" style="--at:1792ms">a</span><span class="glyph" style="--at:1844ms">n</span><span class="glyph" style="--at:1896ms">f</span><span class="glyph" style="--at:1948ms">a</span><span class="glyph" style="--at:2000ms">a</span><span class="glyph" style="--at:2052ms">t</span><span class="glyph" style="--at:2104ms;--hold:450ms">!</span></span></div>
 <svg class="adsyHello" viewBox="-52 0 384 280" aria-hidden="true">
