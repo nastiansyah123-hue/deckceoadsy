@@ -10,7 +10,44 @@ const adminOk=cookie=>{
  const [expiry,signature]=cookie.split('.')
  return env('ADMIN_PASSWORD').length>=16 && /^\d{13}$/.test(expiry) && Number(expiry)>Date.now() && equal(signature,authSig(expiry))
 }
-const publicUrl='https://deckceoadsy.com/jadwal/'
+const publicUrl='https://www.deckceoadsy.com/jadwal/'
+const scrypt=require('node:util').promisify(crypto.scrypt)
+const digest=s=>hash(s).toString('hex')
+const memberKey='adsy_member'
+async function verifierFor(password,salt){
+ const key=await scrypt(password,salt,64,{N:32768,r:8,p:3,maxmem:64*1024*1024})
+ return 's1:'+salt+':'+key.toString('hex')
+}
+async function signIn(req,args,jar,cookie,reply,fail){
+ const isAdmin=args.admin===true
+ const register=args.action==='register'
+ const username=isAdmin?'admin':typeof args.username==='string'?args.username.trim().toLowerCase():''
+ const password=args.password
+ if(!isAdmin&&(!/^[a-z0-9][a-z0-9._-]{2,29}$/.test(username)||['admin','administrator'].includes(username)))return fail('username')
+ if(typeof password!=='string'||password.length>256||!password.trim())return fail(isAdmin?'login':'password')
+ if(register&&(password.trim().length<10||password.toLowerCase().trim()===username))return fail('password')
+ const mode=isAdmin?'admin':register?'register':'login'
+ const ip=String(req.headers['x-real-ip']||req.headers['x-forwarded-for']||req.socket?.remoteAddress||'unknown').split(',')[0]
+ const network=crypto.createHmac('sha256',env('ADSY_RPC_SECRET')).update('net:'+ip).digest('hex')
+ const bucket=digest(network+':'+username)
+ const check=await rpc({action:'auth_try',network,bucket,mode,username})
+ if(check?.error==='slow')return fail('slow',429)
+ if(!check?.ok)return fail('config',503)
+ if(isAdmin){
+  if(!equal(password,env('ADMIN_PASSWORD'))){await new Promise(r=>setTimeout(r,750));return fail('login',401)}
+  const until=Date.now()+8*3600000
+  cookie('adsy_admin',until+'.'+authSig(until),8*3600)
+  return reply(200,{ok:true})
+ }
+ const salt=register?token():check.verifier?.split(':')[1]||token()
+ const verifier=await verifierFor(password,salt)
+ if(!register&&!equal(check.verifier,verifier))return fail('credentials',401)
+ const raw=token()
+ const result=await rpc({action:'auth_session',mode,username,verifier,session:digest(raw),previous:digest(jar[memberKey]||''),bucket})
+ if(!result?.ok)return fail(result?.error==='taken'?'taken':'credentials',409)
+ cookie(memberKey,raw,30*86400)
+ return reply(200,{ok:true})
+}
 const teamNames=['Shopee & Live','TikTok','Akuisisi','CRM','Operasional','Content Creator','HC','Product Officer']
 const yesDate=d=>typeof d==='string'&&/^20\d\d-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d
 const integer=(v,cap)=>Number.isInteger(v)&&v>=0&&v<=cap
@@ -27,6 +64,8 @@ function validate(op,v,admin){
    return {day,time,kind,team,topic:topic.trim(),name:name.trim(),phone:mobile(phone)}
  }
  if(uuid(id)&&integer(version,2147483647)){
+  if(op==='delete_booking'&&v.confirm==='delete')return {id,version,confirm:'delete'}
+  if(!admin&&op==='reschedule'&&validTime)return {id,version,day,time}
   if(admin&&op==='memo'&&text(memo,800))return {id,version,memo}
   if(op==='decision'&&['change','yes','no','cancel','done'].includes(state)&&
      (admin||['yes','cancel'].includes(state))&&text(reason,220)&&(state!=='change'||validTime)){
@@ -55,10 +94,21 @@ const clock=t=>String(Math.floor(t/60)).padStart(2,'0')+'.'+String(t%60).padStar
 const statuses={wait:'Pengajuan meeting sedang ditinjau.',yes:'Meeting sudah dikonfirmasi.',change:'Ada usulan waktu baru. Buka Jadwal saya untuk menanggapi.',no:'Pengajuan belum disetujui.',cancel:'Meeting dibatalkan.',done:'Terima kasih sudah mengikuti meeting.'}
 function toMessage(x){
  const toAdmin=x.event==='new',rem=x.event==='reminder'
- const info=toAdmin?'Pengajuan baru dari divisi '+x.team+'.':rem?'Pengingat meeting besok.':statuses[x.status]
+ const okr=x.kind===5
+ const auto=okr&&toAdmin&&x.status==='yes'
+ let info=statuses[x.status]
+ if(toAdmin){
+  info=auto
+   ?(x.moved?'Jadwal baru':'Jadwal')+' Diskusi OKR 2027 untuk '+x.team+' sudah dikonfirmasi otomatis.'
+   :(x.moved?'Permintaan ubah jadwal dari divisi ':'Pengajuan baru dari divisi ')+x.team+'.'
+ }else if(rem)info=okr?'Pengingat Diskusi OKR 2027 besok.':'Pengingat meeting besok.'
+ else if(okr&&x.status==='yes')info=(x.moved?'Jadwal baru':'Jadwal')+' Diskusi OKR 2027 untuk '+x.team+' sudah dikonfirmasi.'
+ else if(x.moved&&x.status==='wait')info='Perubahan jadwal menunggu persetujuan CEO.'
+ const footer=toAdmin?(auto?'Lihat agenda di ':'Tinjau permintaan di ')+publicUrl+'admin/':
+  'Masuk ke akunmu dan buka Jadwal saya untuk mengelola jadwal. '+publicUrl
  const date=new Date(x.day+'T00:00:00Z').toLocaleDateString('id-ID',{dateStyle:'full',timeZone:'Asia/Jakarta'})
  return {to:toAdmin?'Admin CEO':x.name,phone:toAdmin?'Nomor admin':x.phone,state:x.state,event:x.event,created:x.created,
-  text:['Adsy · Meet with CEO','',info,date,clock(x.time)+' – '+clock(x.end)+' WIB','',toAdmin?'Tinjau permintaan di '+publicUrl+'admin/':'Buka Jadwal saya dari browser saat booking. '+publicUrl].join('\n')}
+  text:['Adsy · Meet with CEO','',info,date,clock(x.time)+' – '+clock(x.end)+' WIB','',footer].join('\n')}
 }
 const configured=()=>Boolean(env('FONNTE_TOKEN')&&mobile(env('ADMIN_WHATSAPP')))
 async function send(x){
@@ -116,33 +166,26 @@ module.exports=async function handler(req,res){
   if(!args||typeof args!=='object')return fail('invalid')
   const {action,admin=false,data={}}=args
   if(typeof admin!=='boolean')return fail('invalid')
-  if(action==='logout'){cookie('adsy_admin','',0);return reply(200,{ok:true})}
-  if(action==='login'){
-   if(!equal(args.password,env('ADMIN_PASSWORD'))){await new Promise(r=>setTimeout(r,750));return fail('login',401)}
-   const until=Date.now()+8*3600000
-   cookie('adsy_admin',until+'.'+authSig(until),8*3600)
+  const raw=jar[memberKey]||''
+  const session=/^[a-f0-9]{64}$/.test(raw)?digest(raw):null
+  if(action==='logout'){
+   if(!admin&&session)await rpc({action:'member_logout',session})
+   cookie(admin?'adsy_admin':memberKey,'',0)
    return reply(200,{ok:true})
   }
-  if(admin&&!adminOk(jar.adsy_admin||''))return fail('login',401)
+  if(action==='login'||(!admin&&action==='register'))return await signIn(req,args,jar,cookie,reply,fail)
+  if(admin?!adminOk(jar.adsy_admin||''):!session)return fail('login',401)
   const checked=validate(action,data,admin)
   if(!checked)return fail('invalid')
-  const device=/^[0-9a-f]{64}$/.test(jar.adsy_device||'')?jar.adsy_device:token()
-  if(!admin&&action!=='list'&&device!==jar.adsy_device)return fail('cookie',401)
-  const payload={action,data:checked,admin,owner:hash(device).toString('hex')}
-  const result=await rpc(payload)
-  if(result?.error==='invite')return fail('config',503)
+  const result=await rpc({action,data:checked,admin,session:admin?null:session})
+  if(result?.error==='login'){cookie(memberKey,'',0);return fail('login',401)}
   if(!result||result.error)return fail(result?.error||'db',409)
-  if(action==='list'){
-   if(!admin){
-    cookie('adsy_device',device,15552000)
-    if(jar.adsy_team)cookie('adsy_team','',0)
-   }else{
-    result.messages=result.messages.map(toMessage)
-    result.waReady=configured()
-    result.cronReady=env('CRON_SECRET').length>=16
-   }
+  if(action==='list'&&admin){
+   result.messages=result.messages.map(x=>toMessage(x))
+   result.waReady=configured()
+   result.cronReady=env('CRON_SECRET').length>=16
   }
-  if(['decision','create'].includes(action)&&result.id){
+  if(['decision','create','reschedule'].includes(action)&&result.id){
    try{result.delivery=await drain(result.id)}catch{result.delivery=['unknown']}
   }
   return reply(200,result)
