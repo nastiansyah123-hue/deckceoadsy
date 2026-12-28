@@ -180,6 +180,43 @@ body.lightslide .nav.n{background:linear-gradient(270deg,rgba(0,0,0,.08),transpa
 #portal p{margin-bottom:22px}
 #loginGate #loginForm{padding:26px 20px;width:94%!important}
 }
+
+@media (min-width:741px){
+ #portal{width:min(1220px,93%);max-width:none}
+ #portal nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.25vw,19px)}
+ #portal .choice{grid-template-columns:minmax(0,1fr) auto;padding:clamp(14px,1.5vw,23px);row-gap:7px}
+ #portal .choice b{font-size:clamp(19px,1.92vw,25px);white-space:nowrap}
+ #portal .choice .arrow{width:clamp(18px,1.8vw,25px)}
+ #portal .choice small{font-size:clamp(12px,1.12vw,15px)}
+ #portal .instrument{width:90%}
+}
+@media (min-width:741px) and (max-width:960px){
+ #portal{width:min(730px,92%)}#portal nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #portal .choice{grid-template-columns:26% 1fr 20px;padding:22px 15px;column-gap:12px}
+ #portal .instrument{grid-column:1;grid-row:1/3;width:100%;margin:6px 0}
+ #portal b{align-self:end}#portal small{grid-column:2;align-self:start}
+ #portal .arrow{grid-column:3;grid-row:1/3}
+}
+@media(max-width:740px){
+ #portal .choice{padding:clamp(9px,1.7vh,17px) 13px}
+ #portal .choice b{font-size:clamp(18px,5.3vw,23px)}
+ #portal .choice small{font-size:clamp(11px,3.1vw,13px)}
+}
+@media(max-height:690px) and (min-width:961px){
+ #portal .instrument{margin:3px auto 10px;width:72%}
+}
+@media(max-height:710px) and (max-width:740px){
+ #portal .choice{grid-template-columns:22% 1fr 20px;padding:9px 14px}
+ #portal nav{gap:9px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #portal .choice:nth-child(3) .instrument{animation-delay:-4s}
+ #portal .choice:nth-child(4) .instrument{animation-delay:-1s}
+ #portal .mtHand{transform-origin:433px 304px;animation:mtTick 32s linear infinite}
+ #portal .mtCheck{stroke-dasharray:100;animation:mtMark 5s ease-in-out infinite}
+ @keyframes mtTick{to{transform:rotate(360deg)}}
+ @keyframes mtMark{0%,8%{stroke-dashoffset:100}29%,89%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+}
 </style><section id="portal"><style>
 #portal .adsyHello{display:block;height:clamp(68px,11vh,98px);width:auto;margin:0 auto 10px;overflow:visible;filter:drop-shadow(0 3px 11px #58d9af30)}
 @keyframes helloArm{
@@ -333,7 +370,32 @@ body.lightslide .nav.n{background:linear-gradient(270deg,rgba(0,0,0,.08),transpa
 <path id="route" d="M52 257L184 148L258 166L455 36" stroke="url(#beam)" stroke-width="3"/>
 <use href="#route" stroke="#60fff9" stroke-width="10" filter="url(#glow)"/>
 <path class="trace" pathLength="1" d="M52 257L184 148L258 166L455 36" stroke="white" stroke-width="5"/>
-</g><circle cx="52" cy="257" r="7" stroke="#76eaff" stroke-width="3" fill="white"/><circle cx="184" cy="148" r="7" stroke="#76eaff" stroke-width="3" fill="white"/><circle cx="258" cy="166" r="7" stroke="#76eaff" stroke-width="3" fill="white"/><circle cx="455" cy="36" r="7" stroke="#76eaff" stroke-width="3" fill="white"/></g></svg><b>KPI</b><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M13 4L21 12L13 20"/></svg><small>Target iklan per produk</small></a></nav></section><div id="loginForm" style="display:none;width:100%;max-width:520px;text-align:center"><button type="button" class="backPortal">← Menu utama</button>
+</g><circle cx="52" cy="257" r="7" stroke="#76eaff" stroke-width="3" fill="white"/><circle cx="184" cy="148" r="7" stroke="#76eaff" stroke-width="3" fill="white"/><circle cx="258" cy="166" r="7" stroke="#76eaff" stroke-width="3" fill="white"/><circle cx="455" cy="36" r="7" stroke="#76eaff" stroke-width="3" fill="white"/></g></svg><b>KPI</b><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M13 4L21 12L13 20"/></svg><small>Target iklan per produk</small></a><a class="choice" id="goJadwal" href="/jadwal/" style="--accent:#d2b7ff;--shade:#563995;--base:#140e31"><svg class="instrument" viewBox="0 0 600 450" aria-hidden="true">
+<defs>
+<linearGradient id="mtPage" x2=".8" y2="1"><stop stop-color="#6751b9"/><stop offset="1" stop-color="#24194b"/></linearGradient>
+<linearGradient id="mtBand" x2="1" y2="1"><stop stop-color="#e5c5ff"/><stop offset="1" stop-color="#9d78fc"/></linearGradient>
+<linearGradient id="mtDial" x2="0" y2="1"><stop stop-color="#594797"/><stop offset="1" stop-color="#231944"/></linearGradient>
+<radialGradient id="mtHalo"><stop stop-color="#9c75ff" stop-opacity=".44"/><stop offset="1" stop-color="#a484ff" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="307" cy="364" rx="288" ry="72" fill="url(#mtHalo)"/>
+<g transform="rotate(-7 265 219)" stroke-linejoin="round">
+<rect x="75" y="86" width="393" height="280" rx="35" fill="#271457" stroke="#a28ffa" stroke-width="5"/>
+<rect x="75" y="69" width="393" height="280" rx="35" fill="url(#mtPage)" stroke="#e2c8ff" stroke-width="5"/>
+<path d="M75 146v-42a35 35 0 0 1 35-35h323a35 35 0 0 1 35 35v42z" fill="url(#mtBand)"/>
+<path d="M160 41v61M378 41v61" stroke="#563691" stroke-width="32" stroke-linecap="round"/>
+<path d="M158 38v59M376 38v59" stroke="#f4e4ff" stroke-width="19" stroke-linecap="round"/>
+<g fill="#e0d5ff" opacity=".86"><rect x="119" y="178" width="43" height="29" rx="8"/><rect x="119" y="230" width="43" height="29" rx="8"/><rect x="119" y="282" width="43" height="29" rx="8"/><rect x="184" y="178" width="43" height="29" rx="8"/><rect x="184" y="282" width="43" height="29" rx="8"/><rect x="249" y="178" width="43" height="29" rx="8"/><rect x="249" y="230" width="43" height="29" rx="8"/><rect x="249" y="282" width="43" height="29" rx="8"/><rect x="314" y="178" width="43" height="29" rx="8"/><rect x="314" y="230" width="43" height="29" rx="8"/><rect x="314" y="282" width="43" height="29" rx="8"/><rect x="379" y="178" width="43" height="29" rx="8"/></g>
+<rect x="177" y="219" width="58" height="51" rx="12" fill="#baffde"/>
+<path class="mtCheck" d="m191 244 11 10 19-22" fill="none" stroke="#235856" stroke-linecap="round" stroke-width="8" pathLength="100"/>
+</g><g stroke-linejoin="round" stroke-linecap="round">
+<circle cx="436" cy="313" r="104" fill="#2c1e54" stroke="#a88fff" stroke-width="6"/>
+<circle cx="433" cy="304" r="102" fill="url(#mtDial)" stroke="#e6d8ff" stroke-width="9"/>
+<circle cx="433" cy="304" r="82" fill="none" stroke="#c1b1f2" stroke-width="7" stroke-dasharray="1 41.94"/>
+<path d="M433 304l-39-22" stroke="#fff" stroke-width="13"/>
+<path class="mtHand" d="M433 304v-59" stroke="#a0ffe4" stroke-width="10"/>
+<circle cx="433" cy="304" r="11" fill="#fff"/>
+<path d="M513 84v38m-19-19h38M558 153v19m-10-9h20" stroke="#ebccff" stroke-width="7"/></g></svg>
+<b>Jadwal Meeting</b><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M13 4L21 12L13 20"/></svg><small>Ajukan jadwal dengan CEO</small></a></nav></section><div id="loginForm" style="display:none;width:100%;max-width:520px;text-align:center"><button type="button" class="backPortal">← Menu utama</button>
     <div style="font:700 14px/1 var(--mono);letter-spacing:.2em;color:var(--lime);margin-bottom:16px">DECK ADSY TEAM INDONESIA</div>
     <h1 style="font-size:42px;font-weight:800;margin-bottom:12px">Materi Presentasi</h1>
     <p style="color:var(--mute);font-size:18px;margin-bottom:32px">Presentasi Afif Alam Naftiansyah<br>Adsy Team</p>

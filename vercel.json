@@ -1,0 +1,11 @@
+{
+  "crons": [{"path": "/api/jadwal", "schedule": "0 1 * * *"}],
+  "functions": {"api/jadwal.js": {"maxDuration": 60}},
+  "headers": [
+    {"source": "/jadwal/:path*", "headers": [
+      {"key":"Referrer-Policy","value":"no-referrer"},
+      {"key":"X-Content-Type-Options","value":"nosniff"},
+      {"key":"Content-Security-Policy","value":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'"}
+    ]}
+  ]
+}
