@@ -45,7 +45,7 @@ const admin=document.body.classList.contains('admin')
 const $main=$('#surface'),dialog=$('#dialog'),inside=$('#inside')
 const durations=[30,30,60,90,120,115], art=['clock','clock','clock','clock','clock','spark']
 const types=durations.map((m,i)=>i===5?'Diskusi OKR & Target 2027':'Meeting '+m+' menit')
-const teams=['Shopee & Live','TikTok','Akuisisi','CRM','Operasional','Content Creator','HC','Product Officer']
+const teams=['Shopee & Live','TikTok','Akuisisi','CRM','Operasional','Content Creator','HC','Product Officer','CEO']
 const colors=['#b29bff','#ffc16e','#79bdff','#4ee2ca','#fc9fbb','#ffd48e']
 const badge=i=>`<span class="tile" style="--t:${colors[i]}">${svg(art[i])}</span>`
 const pad=n=>String(n).padStart(2,'0'),date=d=>new Date(d+'T00:00:00Z'),iso=d=>d.toISOString().slice(0,10)
