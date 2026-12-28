@@ -26,6 +26,8 @@ async function signIn(req,args,jar,cookie,reply,fail){
  if(!isAdmin&&(!/^[a-z0-9][a-z0-9._-]{2,29}$/.test(username)||['admin','administrator'].includes(username)))return fail('username')
  if(typeof password!=='string'||password.length>256||!password.trim())return fail(isAdmin?'login':'password')
  if(register&&(password.trim().length<10||password.toLowerCase().trim()===username))return fail('password')
+ const profile=register?readProfile(args.profile):null
+ if(register&&!profile)return fail('profile')
  const mode=isAdmin?'admin':register?'register':'login'
  const ip=String(req.headers['x-real-ip']||req.headers['x-forwarded-for']||req.socket?.remoteAddress||'unknown').split(',')[0]
  const network=crypto.createHmac('sha256',env('ADSY_RPC_SECRET')).update('net:'+ip).digest('hex')
@@ -43,7 +45,7 @@ async function signIn(req,args,jar,cookie,reply,fail){
  const verifier=await verifierFor(password,salt)
  if(!register&&!equal(check.verifier,verifier))return fail('credentials',401)
  const raw=token()
- const result=await rpc({action:'auth_session',mode,username,verifier,session:digest(raw),previous:digest(jar[memberKey]||''),bucket})
+ const result=await rpc({action:'auth_session',mode,username,profile,verifier,session:digest(raw),previous:digest(jar[memberKey]||''),bucket})
  if(!result?.ok)return fail(result?.error==='taken'?'taken':'credentials',409)
  cookie(memberKey,raw,30*86400)
  return reply(200,{ok:true})
@@ -54,14 +56,23 @@ const integer=(v,cap)=>Number.isInteger(v)&&v>=0&&v<=cap
 const span=x=>x===null||Array.isArray(x)&&x.length===2&&x.every(t=>integer(t,1439))&&x[1]-x[0]>=30
 const text=(s,n)=>typeof s==='string'&&s.length<=n&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(s)
 const mobile=s=>typeof s==='string'&&/^(?:0|\+?62)8\d{7,11}$/.test(s)?s.replace(/^(?:0|\+62)/,'62'):''
+function readProfile(x){
+ const {name,team,phone}=x||{}
+ const number=typeof phone==='string'?mobile(phone.replace(/[ ().-]/g,'')):''
+ if(text(name,55)&&name.trim()&&!/[\r\n]/.test(name)&&teamNames.includes(team)&&number)return {name:name.trim(),team,phone:number}
+}
 function validate(op,v,admin){
  if(op==='list')return {}
  if(!v||typeof v!=='object')return
  const {id,day,time,kind,team,topic,name,phone,version,revision,alerts,state,reason='',memo}=v
  const validTime=yesDate(day)&&integer(time,1439)
- if(op==='create'&&!admin&&validTime&&[0,2,3,4,5].includes(kind)&&teamNames.includes(team)&&
-    text(name,55)&&name.trim()&&!/[\r\n]/.test(name)&&text(topic,300)&&topic.trim()&&mobile(phone)){
-   return {day,time,kind,team,topic:topic.trim(),name:name.trim(),phone:mobile(phone)}
+ if(op==='save_profile'&&!admin&&integer(version,2147483647)){
+  const profile=readProfile(v)
+  if(profile)return {...profile,version}
+ }
+ if(op==='create'&&!admin&&validTime&&[0,2,3,4,5].includes(kind)&&
+    integer(v.profileVersion,2147483647)&&(kind===5||(text(topic,300)&&topic.trim()))){
+   return {day,time,kind,profileVersion:v.profileVersion,topic:kind===5?'Diskusi OKR & Target 2027':topic.trim()}
  }
  if(uuid(id)&&integer(version,2147483647)){
   if(op==='delete_booking'&&v.confirm==='delete')return {id,version,confirm:'delete'}
