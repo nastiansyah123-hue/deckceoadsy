@@ -50,7 +50,7 @@ async function signIn(req,args,jar,cookie,reply,fail){
  cookie(memberKey,raw,30*86400)
  return reply(200,{ok:true})
 }
-const teamNames=['Shopee & Live','TikTok','Akuisisi','CRM','Operasional','Content Creator','HC','Product Officer']
+const teamNames=['Shopee & Live','TikTok','Akuisisi','CRM','Operasional','Content Creator','HC','Product Officer','CEO']
 const yesDate=d=>typeof d==='string'&&/^20\d\d-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d
 const integer=(v,cap)=>Number.isInteger(v)&&v>=0&&v<=cap
 const span=x=>x===null||Array.isArray(x)&&x.length===2&&x.every(t=>integer(t,1439))&&x[1]-x[0]>=30
