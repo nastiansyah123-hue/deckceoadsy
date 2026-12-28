@@ -337,8 +337,6 @@ body.saving,body.saving dialog{cursor:wait}
 body:has(.memberGate) .intro,body:has(.memberGate) #switch,body:has(.memberGate) footer{display:none}
 .client .home svg{display:none}
 @media(max-width:760px){.memberGate{margin:clamp(92px,19vh,175px) auto 34px;padding:24px}.memberGate h2{font-size:28px}}
-@media(max-width:430px){.client header:has(nav:not([hidden])) .brand span{font-size:0}.client header:has(nav:not([hidden])) .brand b{font-size:16px}.client nav .home{padding-inline:8px}.client nav{gap:5px}}
-@media(max-width:355px){.client header:has(nav:not([hidden])) .brand b{display:none}}
 @media(max-height:680px){.memberGate{margin-top:25px}}
 
 .memberGate.signup{max-width:510px;margin-block:18px 42px;padding:26px 30px}
@@ -357,3 +355,26 @@ body:has(.memberGate) .intro,body:has(.memberGate) #switch,body:has(.memberGate)
 #req textarea{min-height:104px}
 @media(max-width:760px){.memberGate.signup{margin:28px auto;padding:22px}.memberGate.signup .hint{margin-bottom:12px}}
 @media(max-width:480px){.profileFields{grid-template-columns:1fr}.profileLine{align-items:start;flex-direction:column;gap:6px}.memberGate.signup{margin:15px auto;padding:18px}.memberGate.signup input,.memberGate.signup select{padding-block:9px}}
+
+/* Akses ke menu Deck CEO Adsy tetap terlihat sebelum dan sesudah masuk. */
+header.wrap{column-gap:11px}
+header .brand{min-height:40px}
+.mainLink{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-left:auto;white-space:nowrap;min-height:40px;padding:0 15px;border:1px solid #a599f581;border-radius:11px;background:#191d3ee6;color:#f0edff;font-weight:650;font-size:13.5px;backdrop-filter:blur(14px)}
+.mainLink svg{color:#c3b7ff}
+.mainLink:hover,.mainLink:focus-visible{background:#38316a;border-color:#b2a4ff}
+@media(max-width:760px){
+ header.wrap{column-gap:7px}
+ .mainLink{font-size:12px;padding:0 11px;gap:6px}
+}
+@media(max-width:600px){
+ header.wrap{height:auto;min-height:66px;flex-wrap:wrap;padding:13px 0;row-gap:10px}
+ header #nav{width:100%;gap:8px;justify-content:flex-end}
+ header #nav .motion{margin-right:auto;width:40px;background:#10152ed6;border:1px solid #4953719c}
+ header #nav .home,header #nav .motion{height:40px;font-size:12px;padding-inline:12px}
+ header #nav .home svg{display:block}
+}
+@media(max-width:355px){
+ header #nav .home{padding-inline:8px}
+ header #nav .home svg{display:none}
+ .mainLink{font-size:11.5px;padding-inline:9px}
+}
