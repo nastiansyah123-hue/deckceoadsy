@@ -58,7 +58,7 @@ const month=d=>months[Number(d.slice(5,7))-1]+' '+d.slice(0,4)
 const fmt=(d,short=false)=>days[weekday(d)]+', '+Number(d.slice(8))+' '+(short?month(d).split(' ')[0]:month(d))
 const tick=t=>pad(Math.floor(t/60))+'.'+pad(t%60)
 const toMin=s=>+s.split(':')[0]*60+Number(s.split(':')[1])
-const dates=['2026-12-29','2026-12-30','2026-12-31'],special=[[540,655],[655,820],[820,960]]
+const dates=['2026-12-29','2026-12-30','2026-12-31'],special=[[540,655],[655,820],[820,960]],blocked={'2026-12-30':[655]}
 const ends=(kind,t)=>kind===5?special.find(x=>x[0]===t)[1]:t+durations[kind]
 const range=b=>tick(b.time)+' – '+tick(ends(b.kind,b.time))
 const statusText={draft:'Belum dikirim',wait:'Menunggu',yes:'Disetujui',no:'Ditolak',change:'Usulan baru',cancel:'Dibatalkan',done:'Selesai'}
@@ -73,7 +73,7 @@ const hours=d=>d in db.days?db.days[d]:db.hours[weekday(d)]
 function times(d,k,ignore=''){
  if(!d||d<today)return []
  const span=hours(d), options=[]
- if(k===5){if(!evOpen(d))return [];options.push(540,655,820)}
+ if(k===5){if(!evOpen(d))return [];[540,655,820].forEach(t=>{if(!(blocked[d]||[]).includes(t))options.push(t)})}
  else if(span&&!evOpen(d)){
   for(let t=span[0];t+durations[k]<=span[1];t+=30){
    if(t<750&&t+durations[k]>700)continue
