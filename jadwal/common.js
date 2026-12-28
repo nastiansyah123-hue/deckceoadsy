@@ -158,6 +158,10 @@ function message(b,event){
 let ready=false, busy=false,loading=false, seq=0
 
 const errors={
+ profile:'Lengkapi nama, divisi, dan nomor WhatsApp di profilmu.',
+ phone:'Gunakan nomor WhatsApp Indonesia, misalnya 081234567890.',
+ profile_stale:'Profil sudah berubah. Periksa datanya dan coba lagi.',
+ division_locked:'Divisi belum bisa diganti selama sesi OKR masih aktif.',
  username:'Pilih username 3–30 karakter. Awali dengan huruf atau angka. Nama admin tidak tersedia.',
  password:'Gunakan password 10–256 karakter yang berbeda dari username.',
  credentials:'Username atau password salah. Coba lagi.',
@@ -197,13 +201,30 @@ function clearAccess(){
 }
 const accountEvents=typeof BroadcastChannel==='function'?new BroadcastChannel(admin?'adsy-admin':'adsy-members'):null
 if(accountEvents)accountEvents.onmessage=()=>location.reload()
+function profileFields(p={}){
+ const phone=(p.phone||'').replace(/^62/,'0')
+ return `<div class="profileFields">
+ <label>Nama lengkap<input name="name" autocomplete="name" maxlength="55" placeholder="Nama lengkap kamu" required value="${safe(p.name||'')}"></label>
+ <label>Divisi<select name="team" required><option value="">Pilih divisi</option>${teams.map(t=>`<option ${t===p.team?'selected':''} value="${safe(t)}">${safe(t)}</option>`).join('')}</select></label>
+ <label>WhatsApp<input type="tel" name="phone" autocomplete="tel" maxlength="22" placeholder="08xxxxxxxxxx" required value="${safe(phone)}"></label>
+ </div>`
+}
+function readMemberProfile(form){
+ const fields=form.elements
+ const name=fields.namedItem('name').value.trim(),team=fields.team.value
+ const phone=fields.phone.value.replace(/[ ().-]/g,'').replace(/^(?:0|\+62)/,'62')
+ if(!name){fields.namedItem('name').focus();throw Error('profile')}
+ if(!/^628\d{7,11}$/.test(phone)){fields.phone.focus();throw Error('phone')}
+ return {name,team,phone}
+}
 function memberForm(register=false,keepName=''){
  const heading=register?'Buat akun':'Masuk ke jadwal'
- $main.innerHTML=`<section class="panel memberGate">
+ $main.innerHTML=`<section class="panel memberGate${register?' signup':''}">
  <div class="kicker"><span></span> MEET WITH CEO</div>
  <h2>${heading}</h2>
- <p class="hint">${register?'Setelah daftar, kamu langsung masuk ke kalender.':'Masuk untuk melihat kalender dan mengelola jadwalmu.'}</p>
+ <p class="hint">${register?'Isi data sekali untuk semua booking. Setelah daftar, kamu langsung masuk.':'Masuk untuk melihat kalender dan mengelola jadwalmu.'}</p>
  <form id="memberLogin">
+ ${register?profileFields():''}
  <label>Username<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="30" minlength="3" placeholder="${register?'Contoh: nisa.adsy':'Username kamu'}" value="${safe(keepName)}"></label>
  ${register?'<small>3–30 karakter. Gunakan huruf, angka, titik, garis bawah, atau tanda hubung.</small>':''}
  <label>Password<span class="pwField"><input name="password" type="password" required maxlength="256" autocomplete="${register?'new-password':'current-password'}" placeholder="${register?'Minimal 10 karakter':'Password kamu'}"><button type="button" id="reveal" aria-label="Tampilkan password">Lihat</button></span></label>
@@ -225,7 +246,7 @@ function memberForm(register=false,keepName=''){
   error.textContent=''
   btn.disabled=true;$('#toggleLogin').disabled=true
   try{
-   await call(register?'register':'login',{}, {username:name.value,password:pw.value})
+   await call(register?'register':'login',{}, {username:name.value,password:pw.value,profile:register?readMemberProfile(form):undefined})
    pw.value=''
    accountEvents?.postMessage('signed-in')
    await boot()
@@ -267,6 +288,7 @@ async function boot(){
    slot=times(day,kind)[0];cursor=start(day||today)
   }
   reshape()
+  if(!admin&&!hasProfile())editProfile('welcome')
  }catch(e){gate(e)}
 }
 async function refresh(){
