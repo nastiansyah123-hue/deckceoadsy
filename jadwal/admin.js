@@ -1,9 +1,9 @@
 
 'use strict'
-const pageHashes={wa:'#whatsapp',queue:'',diary:'#kalender',hours:'#ketersediaan'}
+const pageHashes={users:'#pengguna',wa:'#whatsapp',queue:'',diary:'#kalender',hours:'#ketersediaan'}
 const currentPage=()=>Object.keys(pageHashes).find(k=>pageHashes[k]===location.hash)||'queue'
 let page=currentPage(),filter='all',dateActive='',monthActive='',editDay=''
-const sections=[['queue','Permintaan','tiles'],['diary','Kalender','calendar'],['hours','Ketersediaan','adjust'],['wa','WhatsApp','wa']]
+const sections=[['queue','Permintaan','tiles'],['diary','Kalender','calendar'],['hours','Ketersediaan','adjust'],['wa','WhatsApp','wa'],['users','Pengguna','group']]
 const agenda=()=>db.entries.filter(b=>active(b)&&b.day>=today).sort(order)
 const waits=()=>db.entries.filter(b=>b.status==='wait')
 function row(b,compact=false){
@@ -30,7 +30,77 @@ function render(){
  let list=all.filter(b=>b.day===dateActive).sort(order)
  updateCalendarView($main,`<div class="split rev"><section class="panel">${calendar(monthActive,dateActive,d=>all.some(b=>b.day===d&&active(b)),false)}<div class="legend"><span><i></i>Ada agenda</span><span><i></i>Terpilih</span></div></section><section class="panel"><div class="timeRow"><h2>${fmt(dateActive)}</h2><button class="link" data-act="today">Hari ini</button></div><p class="hint">${evOpen(dateActive)?'Special Meeting · OKR 2027':hours(dateActive)?'Jam buka '+hours(dateActive).map(tick).join(' – ')+' WIB':'Tutup untuk pengajuan baru'}</p>${list.map(b=>row(b)).join('')||blank('Tidak ada agenda pada tanggal ini.')}<button class="ghost wide" data-editday="${dateActive}">Atur tanggal ini</button></section></div>`)
  }else if(page==='hours')renderHours()
+ else if(page==='users')renderUsers()
  else renderWa()
+}
+function renderUsers(){
+ if($('#directory'))return
+ $main.innerHTML=`<section class="panel" id="directory" aria-labelledby="usersTitle">
+ <div class="userHead"><div><h2 id="usersTitle">Pengguna terdaftar</h2><p id="resultCount" role="status">Memuat pengguna…</p></div>
+ <div class="userSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="userQuery" type="search" placeholder="Cari nama, username, atau divisi" aria-label="Cari nama, username, atau divisi" maxlength="80" autocomplete="off"></div></div>
+ <div id="userRows"></div>
+ <div class="userPages" hidden><button class="ghost" id="userPrev" aria-label="Halaman sebelumnya">${svg('back')}</button><span></span><button class="ghost" id="userNext" aria-label="Halaman berikutnya">${svg('chev')}</button></div>
+ </section>`
+ const box=$('#directory'),query=$('#userQuery'),rows=$('#userRows'),count=$('#resultCount'),pages=$('.userPages')
+ const prev=$('#userPrev'),next=$('#userNext')
+ const date=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',year:'numeric'})
+ const time=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+ let from=0,request=0,timer,last=''
+ const activeTab=()=>ready&&page==='users'&&box.isConnected
+ function rowUser(u){
+  const initial=(u.name||u.username).trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()
+  const when=new Date(u.created)
+  return `<li><div class="userName"><span class="avatar" aria-hidden="true">${safe(initial)}</span><div><strong>${safe(u.name||'Profil belum lengkap')}</strong><small>@${safe(u.username)}</small></div></div><div class="userTeam">${safe(u.team||'Divisi belum diisi')}</div><time datetime="${safe(u.created)}">${date.format(when)}<small>${time.format(when)} WIB</small></time></li>`
+ }
+ async function loadUsers(jump=false){
+  if(!activeTab())return
+  const id=++request,q=query.value.trim().replace(/^@/,'')
+  box.setAttribute('aria-busy','true')
+  prev.disabled=next.disabled=true
+  try{
+   const result=await call('directory',{q,offset:from})
+   if(!activeTab()||id!==request)return
+   const {users,total}=result
+   if(!Array.isArray(users))throw Error('db')
+   if(!users.length&&from){from=0;return loadUsers()}
+   count.textContent=total+(q?' hasil pencarian':' akun · Terbaru lebih dulu')
+   const signature=JSON.stringify(users)
+   if(last!==signature){
+    rows.innerHTML=users.length?`<div class="userLabels" aria-hidden="true"><span>Nama dan username</span><span>Divisi</span><span>Waktu daftar</span></div><ul>${users.map(rowUser).join('')}</ul>`:blank(q?'Pengguna tidak ditemukan.':'Belum ada pengguna yang mendaftar.')
+    last=signature
+   }
+   pages.hidden=total<=10
+   pages.querySelector('span').textContent='Halaman '+(from/10+1)+' dari '+Math.ceil(total/10)
+   prev.disabled=from===0
+   next.disabled=from+users.length>=total
+   if(jump&&box.getBoundingClientRect().top<0)box.scrollIntoView({block:'start'})
+  }catch(e){
+   if(!activeTab()||id!==request)return
+   if(e.message==='login')return gate(e)
+   last='';pages.hidden=true
+   count.textContent='Daftar pengguna gagal dimuat.'
+   rows.innerHTML='<button class="ghost" type="button" id="retryUsers">Coba lagi</button>'
+   $('#retryUsers').onclick=()=>loadUsers()
+  }finally{
+   if(id===request&&activeTab()){
+    box.removeAttribute('aria-busy')
+    clearTimeout(timer)
+    timer=setTimeout(function poll(){
+     if(!activeTab())return
+     if(document.hidden)timer=setTimeout(poll,20000)
+     else loadUsers()
+    },20000)
+   }
+  }
+ }
+ prev.onclick=()=>{from=Math.max(0,from-10);loadUsers(true)}
+ next.onclick=()=>{from+=10;loadUsers(true)}
+ query.oninput=()=>{
+  request++;from=0;clearTimeout(timer);pages.hidden=true
+  count.textContent='Mencari pengguna…'
+  timer=setTimeout(()=>loadUsers(),230)
+ }
+ loadUsers()
 }
 function hourInputs(i,span){
  let [a,z]=span||[540,960]
