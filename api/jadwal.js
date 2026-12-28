@@ -63,6 +63,7 @@ function readProfile(x){
 }
 function validate(op,v,admin){
  if(op==='list')return {}
+ if(op==='directory'&&admin&&integer(v?.offset,999999999)&&text(v.q,80))return {offset:v.offset,q:v.q.trim()}
  if(!v||typeof v!=='object')return
  const {id,day,time,kind,team,topic,name,phone,version,revision,alerts,state,reason='',memo}=v
  const validTime=yesDate(day)&&integer(time,1439)
@@ -186,6 +187,7 @@ module.exports=async function handler(req,res){
   }
   if(action==='login'||(!admin&&action==='register'))return await signIn(req,args,jar,cookie,reply,fail)
   if(admin?!adminOk(jar.adsy_admin||''):!session)return fail('login',401)
+  if(action==='directory'&&!admin)return fail('forbidden',403)
   const checked=validate(action,data,admin)
   if(!checked)return fail('invalid')
   const result=await rpc({action,data:checked,admin,session:admin?null:session})
