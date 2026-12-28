@@ -126,16 +126,16 @@ module.exports=async function handler(req,res){
   if(admin&&!adminOk(jar.adsy_admin||''))return fail('login',401)
   const checked=validate(action,data,admin)
   if(!checked)return fail('invalid')
-  const invite=uuid(args.invite)?args.invite:jar.adsy_team
-  if(!admin&&!uuid(invite))return fail('invite',401)
   const device=/^[0-9a-f]{64}$/.test(jar.adsy_device||'')?jar.adsy_device:token()
-  if(!admin&&action!=='list'&&!jar.adsy_device)return fail('cookie',401)
-  const payload={action,data:checked,admin,invite,owner:hash(device).toString('hex')}
+  if(!admin&&action!=='list'&&device!==jar.adsy_device)return fail('cookie',401)
+  const payload={action,data:checked,admin,owner:hash(device).toString('hex')}
   const result=await rpc(payload)
+  if(result?.error==='invite')return fail('config',503)
   if(!result||result.error)return fail(result?.error||'db',409)
   if(action==='list'){
    if(!admin){
-    cookie('adsy_device',device,15552000);cookie('adsy_team',invite,15552000)
+    cookie('adsy_device',device,15552000)
+    if(jar.adsy_team)cookie('adsy_team','',0)
    }else{
     result.messages=result.messages.map(toMessage)
     result.waReady=configured()
