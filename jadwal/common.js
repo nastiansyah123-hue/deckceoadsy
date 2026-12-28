@@ -117,7 +117,7 @@ function message(b,event){
 
 let ready=false, busy=false,loading=false, seq=0
 const errors={
- login:'Masuk kembali dengan kata sandi admin.',invite:'Buka tautan undangan dari admin untuk memilih jadwal.',
+ login:'Masuk kembali dengan kata sandi admin.',
  closed:'Jam tersebut tidak tersedia. Periksa durasi dan tanggal pilihanmu.',
  invalid:'Periksa kembali data yang kamu isi. Nomor WhatsApp harus berupa nomor Indonesia yang valid.',
  stale:'Jadwal sudah berubah. Buka lagi detail terbarunya.',cookie:'Aktifkan cookie situs lalu muat ulang halaman.',
@@ -152,7 +152,7 @@ function gate(err){
  clearAccess()
  const login=admin&&err.message==='login'
  $main.innerHTML=`<section class="panel gate"><div class="kicker"><span></span>${admin?'RUANG ADMIN':'MEET WITH CEO'}</div>
- <h2>${login?'Masuk ke Agenda CEO':err.message==='invite'?'Undangan tim':'Jadwal belum tersedia'}</h2>
+ <h2>${login?'Masuk ke Agenda CEO':'Jadwal belum tersedia'}</h2>
  ${login?'<form id="signin"><label>Kata sandi admin<input type="password" id="pw" required autocomplete="current-password"></label><p class="error"></p><button class="primary wide">Masuk</button></form>':`<p>${msgFor(err)}</p><button class="ghost wide" data-act="reload">Muat ulang</button>`}</section>`
  if(login)$('#signin').onsubmit=async e=>{
   e.preventDefault()
@@ -169,10 +169,9 @@ function reshape(){
  render()
 }
 async function boot(){
- const invite=new URLSearchParams(location.hash.slice(1)).get('tim')
+ if(location.hash.startsWith('#tim='))history.replaceState(null,'',location.pathname+location.search)
  try{
-  db=await call('list',{},invite&&!admin?{invite}:{})
-  if(invite)history.replaceState(null,'',location.pathname)
+  db=await call('list')
   ready=true;$('#nav').hidden=false
   if(!admin){
    kind=location.hash==='#okr'?5:0
@@ -190,7 +189,7 @@ async function refresh(){
   const fresh=await call('list')
   if(id!==seq||busy||dialog.open||admin&&page==='hours')return
   if(JSON.stringify(db)!==JSON.stringify(fresh)){db=fresh;reshape()}
- }catch(e){if(['login','invite'].includes(e.message))gate(e)}
+ }catch(e){if(e.message==='login')gate(e)}
  finally{loading=false}
 }
 async function write(action,data){
@@ -209,7 +208,7 @@ async function write(action,data){
   reshape()
   return result
  }catch(e){
-  if(['login','invite'].includes(e.message)){gate(e);return}
+  if(e.message==='login'){gate(e);return}
   closeBox()
   try{db=await call('list');reshape()}catch{}
   show('Periksa jadwal',`<p>${stored?'Data sudah tersimpan. Muat ulang untuk melihat status terbaru.':msgFor(e)}</p><button class="primary wide" data-act="close">Mengerti</button>`,'help')
@@ -231,7 +230,7 @@ function action(e){
 }
 dialog.oncancel=e=>{if(busy)e.preventDefault()}
 document.addEventListener('click',action)
-window.addEventListener('hashchange',()=>{if(location.hash.includes('tim='))location.reload()})
+
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 window.addEventListener('focus',refresh)
 document.addEventListener('visibilitychange',refresh)

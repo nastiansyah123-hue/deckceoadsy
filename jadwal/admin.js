@@ -45,7 +45,7 @@ function renderHours(){
  const datesSet=Object.keys(db.days).sort()
  $main.innerHTML=`<div class="split"><section class="panel"><h2>Jam mingguan</h2><p class="hint">Berulang setiap minggu dalam WIB. Jeda 11.40–12.30 otomatis dikosongkan. Perubahan berlaku untuk pengajuan baru.</p>
  <form id="weekly">${db.hours.map((h,i)=>`<div class="hour">${hourInputs(i,h)}</div>`).join('')}<p class="error"></p><button class="primary wide">Simpan jam mingguan</button></form></section>
- <section class="panel"><h2>Undangan tim</h2><p class="hint">Hanya untuk tim internal. Siapa pun yang memegang tautan bisa mengajukan jadwal.</p><button type="button" class="ghost wide" data-act="invite">Salin tautan tim</button><h3 class="subheading">Pengecualian tanggal</h3><p class="hint">Tutup satu hari atau buka pada jam khusus. Agenda OKR memiliki jadwal tersendiri.</p><form id="dates"><label>Tanggal<input type="date" name="date" value="${editDay}" required></label>
+ <section class="panel"><h2>Halaman booking</h2><p class="hint">Siapa pun bisa mengajukan jadwal. Pengajuan baru menunggu persetujuan admin.</p><button type="button" class="ghost wide" data-act="share">Salin tautan jadwal</button><h3 class="subheading">Pengecualian tanggal</h3><p class="hint">Tutup satu hari atau buka pada jam khusus. Agenda OKR memiliki jadwal tersendiri.</p><form id="dates"><label>Tanggal<input type="date" name="date" value="${editDay}" required></label>
  <div class="hour dateHour">${hourInputs('d',hours(editDay))}</div><p class="error"></p><button class="ghost wide">Simpan tanggal</button></form>
  ${datesSet.map(d=>`<div class="entry"><span class="name"><b>${fmt(d)}</b><small>${db.days[d]?.map(tick).join(' – ')||'Tutup'}</small></span><button class="link" aria-label="Hapus pengecualian" data-remove="${d}">${svg('x')}</button></div>`).join('')}</section></div>`
  const week=$('#weekly'),exc=$('#dates')
@@ -110,10 +110,11 @@ function propose(b){
  }
 }
 async function interact(el,a){
- if(a==='invite'){
- try{await navigator.clipboard.writeText(db.teamLink);toast('Tautan tim disalin')}
- catch{show('Undangan tim',`<input readonly id="inviteText" value="${safe(db.teamLink)}">`);$('#inviteText').select()}
- return
+ if(a==='share'){
+  const url=new URL('/jadwal/',location.origin).href
+  try{await navigator.clipboard.writeText(url);toast('Tautan jadwal disalin')}
+  catch{show('Tautan jadwal',`<input readonly id="bookingUrl" value="${safe(url)}">`);$('#bookingUrl').select()}
+  return
  }
  const d=el.dataset
  if(d.page){page=d.page;filter='all';history.replaceState(null,'',location.pathname+pageHashes[page]);render();return}
