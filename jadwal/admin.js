@@ -14,13 +14,13 @@ const blank=s=>`<div class="blank">${s}</div>`
 function render(){
  const all=db.entries,upcoming=agenda(),next=upcoming.filter(b=>b.status==='yes'),wait=waits()
  if(!dateActive){dateActive=upcoming[0]?.day||today;monthActive=start(dateActive)}
- $('.intro').innerHTML=`<div class="kicker"><span></span>RUANG ADMIN</div><h1>Agenda <em>CEO</em></h1><p>${svg('calendar')}${fmt(today)} <i></i> Yogyakarta · WIB</p>`
- $('#switch').innerHTML=`<div class="tabs">${sections.map(([k,t,i])=>`<button data-page="${k}" class="${page===k?'on':''}">${svg(i)}${t}${k==='queue'?`<span class="bubble">${wait.length}</span>`:''}</button>`).join('')}</div><button class="zone link fon" data-page="wa">${svg('wa')} Fonnte · ${db.waReady?'ENV siap':'Cek ENV'}</button>`
+ updateCalendarView($('.intro'),`<div class="kicker"><span></span>RUANG ADMIN</div><h1>Agenda <em>CEO</em></h1><p>${svg('calendar')}${fmt(today)} <i></i> Yogyakarta · WIB</p>`)
+ updateCalendarView($('#switch'),`<div class="tabs">${sections.map(([k,t,i])=>`<button data-page="${k}" class="${page===k?'on':''}">${svg(i)}${t}${k==='queue'?`<span class="bubble">${wait.length}</span>`:''}</button>`).join('')}</div><button class="zone link fon" data-page="wa">${svg('wa')} Fonnte · ${db.waReady?'ENV siap':'Cek ENV'}</button>`)
  if(page==='queue'){
  const list=all.filter(b=>filter==='all'||b.status===filter).sort((a,b)=>+(b.status==='wait')-+(a.status==='wait'))
  const metrics=[['wait','Menunggu','clock','#ffc479'],['yes','Disetujui','done','#59e4c3'],['change','Usulan baru','undo','#bfacff'],['done','Selesai','booking','#80bfff']]
  $main.innerHTML=`<div class="metrics">${metrics.map(([id,label,ic,c])=>`<button data-filter="${id}" class="${filter===id?'selected':''}" style="--t:${c}"><span class="tile">${svg(ic)}</span><div><small>${label}</small><strong>${all.filter(r=>r.status===id).length}</strong></div></button>`).join('')}</div>
- <div class="split"><section class="panel"><div class="timeRow"><h2>Daftar pengajuan</h2><select aria-label="Filter pengajuan" id="filter"><option value="all">Semua status</option>${Object.entries(statusText).map(([s,t])=>`<option value="${s}" ${s===filter?'selected':''}>${t}</option>`).join('')}</select></div>
+ <div class="split"><section class="panel"><div class="timeRow"><h2>Daftar pengajuan</h2><select aria-label="Filter pengajuan" id="filter"><option value="all">Semua status</option>${Object.entries(statusText).filter(([s])=>s!=='draft').map(([s,t])=>`<option value="${s}" ${s===filter?'selected':''}>${t}</option>`).join('')}</select></div>
  <div class="entries">${list.map(b=>row(b)).join('')||blank('Belum ada pengajuan dengan status ini.')}</div></section>
  <section class="panel"><div class="timeRow"><h2>Agenda terdekat</h2><button class="link" data-page="diary" aria-label="Lihat kalender">${svg('calendar')}</button></div>
  ${next.slice(0,4).map((b,i)=>(b.day!==next[i-1]?.day?`<div class="divider">${fmt(b.day,true)}</div>`:'')+row(b,true)).join('')||blank('Belum ada jadwal yang disetujui.')}
@@ -28,7 +28,7 @@ function render(){
  $('#filter').onchange=e=>{filter=e.target.value;render()}
  }else if(page==='diary'){
  let list=all.filter(b=>b.day===dateActive).sort(order)
- $main.innerHTML=`<div class="split rev"><section class="panel">${calendar(monthActive,dateActive,d=>all.some(b=>b.day===d&&active(b)),false)}<div class="legend"><span><i></i>Ada agenda</span><span><i></i>Terpilih</span></div></section><section class="panel"><div class="timeRow"><h2>${fmt(dateActive)}</h2><button class="link" data-act="today">Hari ini</button></div><p class="hint">${evOpen(dateActive)?'Special Meeting · OKR 2027':hours(dateActive)?'Jam buka '+hours(dateActive).map(tick).join(' – ')+' WIB':'Tutup untuk pengajuan baru'}</p>${list.map(b=>row(b)).join('')||blank('Tidak ada agenda pada tanggal ini.')}<button class="ghost wide" data-editday="${dateActive}">Atur tanggal ini</button></section></div>`
+ updateCalendarView($main,`<div class="split rev"><section class="panel">${calendar(monthActive,dateActive,d=>all.some(b=>b.day===d&&active(b)),false)}<div class="legend"><span><i></i>Ada agenda</span><span><i></i>Terpilih</span></div></section><section class="panel"><div class="timeRow"><h2>${fmt(dateActive)}</h2><button class="link" data-act="today">Hari ini</button></div><p class="hint">${evOpen(dateActive)?'Special Meeting · OKR 2027':hours(dateActive)?'Jam buka '+hours(dateActive).map(tick).join(' – ')+' WIB':'Tutup untuk pengajuan baru'}</p>${list.map(b=>row(b)).join('')||blank('Tidak ada agenda pada tanggal ini.')}<button class="ghost wide" data-editday="${dateActive}">Atur tanggal ini</button></section></div>`)
  }else if(page==='hours')renderHours()
  else renderWa()
 }
@@ -45,7 +45,7 @@ function renderHours(){
  const datesSet=Object.keys(db.days).sort()
  $main.innerHTML=`<div class="split"><section class="panel"><h2>Jam mingguan</h2><p class="hint">Berulang setiap minggu dalam WIB. Jeda 11.40–12.30 otomatis dikosongkan. Perubahan berlaku untuk pengajuan baru.</p>
  <form id="weekly">${db.hours.map((h,i)=>`<div class="hour">${hourInputs(i,h)}</div>`).join('')}<p class="error"></p><button class="primary wide">Simpan jam mingguan</button></form></section>
- <section class="panel"><h2>Halaman booking</h2><p class="hint">Siapa pun bisa mengajukan jadwal. Pengajuan baru menunggu persetujuan admin.</p><button type="button" class="ghost wide" data-act="share">Salin tautan jadwal</button><h3 class="subheading">Pengecualian tanggal</h3><p class="hint">Tutup satu hari atau buka pada jam khusus. Agenda OKR memiliki jadwal tersendiri.</p><form id="dates"><label>Tanggal<input type="date" name="date" value="${editDay}" required></label>
+ <section class="panel"><h2>Halaman booking</h2><p class="hint">Sesi OKR langsung disetujui. Meeting rutin menunggu persetujuan admin.</p><button type="button" class="ghost wide" data-act="share">Salin tautan jadwal</button><h3 class="subheading">Pengecualian tanggal</h3><p class="hint">Tutup satu hari atau buka pada jam khusus. Agenda OKR memiliki jadwal tersendiri.</p><form id="dates"><label>Tanggal<input type="date" name="date" value="${editDay}" required></label>
  <div class="hour dateHour">${hourInputs('d',hours(editDay))}</div><p class="error"></p><button class="ghost wide">Simpan tanggal</button></form>
  ${datesSet.map(d=>`<div class="entry"><span class="name"><b>${fmt(d)}</b><small>${db.days[d]?.map(tick).join(' – ')||'Tutup'}</small></span><button class="link" aria-label="Hapus pengecualian" data-remove="${d}">${svg('x')}</button></div>`).join('')}</section></div>`
  const week=$('#weekly'),exc=$('#dates')
@@ -64,7 +64,7 @@ function renderHours(){
  }
 }
 function renderWa(){
- const options=[['new','Pengajuan baru','Untuk admin setiap ada permintaan.'],['status','Perubahan status','Untuk pemohon saat diproses atau dijadwalkan ulang.'],['reminder','Pengingat H−1','Untuk peserta yang sudah disetujui saat cron berjalan.']]
+ const options=[['new','Pengajuan baru','Untuk admin saat ada pengajuan rutin atau booking OKR.'],['status','Perubahan status','Untuk peserta saat booking dikonfirmasi atau statusnya berubah.'],['reminder','Pengingat H−1','Untuk peserta yang sudah disetujui saat cron berjalan.']]
  const sample=agenda().find(r=>r.status==='yes')||{name:'Contoh',team:'HC',day:add(today,1),time:540,kind:0,phone:'08••••',status:'yes'}
  $main.innerHTML=`<div class="split"><section class="panel"><h2>WhatsApp via Fonnte</h2><p class="hint">${db.waReady?'Token dan nomor admin terpasang. Periksa hasil permintaan di riwayat.':'Lengkapi FONNTE_TOKEN dan ADMIN_WHATSAPP di Vercel.'} ${db.cronReady?'Pengingat H−1 menggunakan Vercel Cron.':'CRON_SECRET belum diatur.'}</p>
  ${options.map(([key,label,desc])=>`<div class="entry"><span class="name"><b>${label}</b><small>${desc}</small></span><label class="toggle"><input type="checkbox" data-opt="${key}" aria-label="${label}" ${db.alerts[key]?'checked':''}><i></i></label></div>`).join('')}
@@ -81,6 +81,7 @@ function detailAdmin(b){
  const buttons=b.status==='wait'?`<button class="primary" data-yes="${b.id}">${svg('check')}Setujui</button>`:b.status==='yes'&&(b.day<today||(b.day===today&&b.time<=wib().getUTCHours()*60+wib().getUTCMinutes()))?`<button class="primary" data-done="${b.id}">Tandai selesai</button>`:''
  show('Detail pengajuan',info(b)+`<div class="buttons">${active(b)&&b.status!=='done'?`<button class="danger" data-no="${b.id}">${b.status==='wait'?'Tolak':'Batalkan'}</button><button class="ghost" data-move="${b.id}">Ubah waktu</button>`:''}${buttons}</div>
  <details><summary>Catatan &amp; tindak lanjut</summary><label>Catatan pribadi admin<textarea id="memo" maxlength="800" placeholder="Tulis tindak lanjut…">${safe(b.memo||'')}</textarea></label><button class="ghost wide" data-notes="${b.id}">Simpan catatan</button></details>
+ <div class="buttons"><button class="danger" data-erase="${b.id}">Hapus booking</button></div>
  `)
 }
 async function finish(b,s,reason='',newTime={}){
@@ -119,6 +120,7 @@ async function interact(el,a){
  const d=el.dataset
  if(d.page){page=d.page;filter='all';history.replaceState(null,'',location.pathname+pageHashes[page]);render();return}
  if(d.filter){filter=filter===d.filter?'all':d.filter;render();return}
+ if(d.erase)return askDelete(get(d.erase))
  if(d.view)return detailAdmin(get(d.view))
  if(d.yes)return finish(get(d.yes),'yes')
  if(d.done)return finish(get(d.done),'done')

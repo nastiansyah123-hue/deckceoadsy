@@ -61,7 +61,7 @@ const toMin=s=>+s.split(':')[0]*60+Number(s.split(':')[1])
 const dates=['2026-12-29','2026-12-30','2026-12-31'],special=[[540,655],[655,820],[820,960]]
 const ends=(kind,t)=>kind===5?special.find(x=>x[0]===t)[1]:t+durations[kind]
 const range=b=>tick(b.time)+' – '+tick(ends(b.kind,b.time))
-const statusText={wait:'Menunggu',yes:'Disetujui',no:'Ditolak',change:'Usulan baru',cancel:'Dibatalkan',done:'Selesai'}
+const statusText={draft:'Belum dikirim',wait:'Menunggu',yes:'Disetujui',no:'Ditolak',change:'Usulan baru',cancel:'Dibatalkan',done:'Selesai'}
 const flag=b=>`<span class="flag ${b.status}">${statusText[b.status]}</span>`
 const active=b=>['yes','change','wait','done'].includes(b.status)
 const evOpen=d=>d>='2026-12-29'&&d<='2026-12-31'
@@ -87,6 +87,31 @@ function first(d,k,ignore='',max=95){
  for(let i=0;i<max;i++){let x=add(d,i);if(times(x,k,ignore).length)return x}return ''
 }
 const civil=(d)=>Array.from({length:date(add(shift(d,1),-1)).getUTCDate()},(_,i)=>add(start(d),i))
+
+// Pertahankan panel dan tombol yang sama agar animasi masuk dan fokus tidak diulang.
+// Hanya untuk kalender, judul dan navigasi tanpa input formulir.
+function updateCalendarView(root,html){
+ const template=document.createElement('template')
+ template.innerHTML=html
+ function sync(parent,source){
+  const children=Array.from(source.childNodes)
+  children.forEach((next,i)=>{
+   const node=parent.childNodes[i]
+   if(!node){parent.append(next);return}
+   if(node.isEqualNode(next))return
+   if(node.nodeName!==next.nodeName||node.namespaceURI!==next.namespaceURI){node.replaceWith(next);return}
+   if(node.nodeType!==1){node.nodeValue=next.nodeValue;return}
+   for(const attr of node.getAttributeNames())if(!next.hasAttribute(attr))node.removeAttribute(attr)
+   for(const attr of next.getAttributeNames()){
+    const value=next.getAttribute(attr)
+    if(node.getAttribute(attr)!==value)node.setAttribute(attr,value)
+   }
+   sync(node,next)
+  })
+  while(parent.childNodes.length>children.length)parent.lastChild.remove()
+ }
+ sync(root,template.content)
+}
 function calendar(m,chosen,available,limit=true){
  const cells=civil(m)
  return `<div class="calTop"><h3>${month(m)}</h3><div class="stepper"><button aria-label="Bulan sebelumnya" data-act="prev" ${limit&&m<=start(today)?'disabled':''}>${svg('back')}</button><button aria-label="Bulan berikutnya" data-act="next">${svg('chev')}</button></div></div>
@@ -106,17 +131,39 @@ function closeBox(){dialog.close()}
 let tm
 function toast(s){const x=$('#toast');x.hidden=false;x.textContent=s;clearTimeout(tm);tm=setTimeout(()=>x.hidden=true,3100)}
 const line=(s,v)=>`<div><dt>${s}</dt><dd>${safe(v)}</dd></div>`
+function askDelete(b){
+ if(!b)return
+ show('Hapus booking?',`<p><strong>${safe(b.name)} · ${safe(b.team)}</strong><br>${fmt(b.day)} · ${range(b)} WIB</p><p>Booking dan riwayat notifikasinya di aplikasi akan dihapus permanen. Slot yang masih berlaku bisa dipesan lagi. Pesan WhatsApp yang sudah terkirim tetap ada.</p>
+ <div class="buttons"><button type="button" data-view="${b.id}" class="ghost">Kembali</button><button type="button" class="danger" id="eraseOne">Ya, hapus</button></div>`,'undo')
+ $('#eraseOne').onclick=async e=>{
+  e.preventDefault()
+  if(e.currentTarget.disabled)return
+  e.currentTarget.disabled=true
+  if(busy)return
+  const ok=await write('delete_booking',{id:b.id,version:b.version,confirm:'delete'})
+  if(!ok)return
+  show('Booking dihapus','<p>Booking ini sudah dihapus dari kalender dan riwayat.</p><button class="primary wide" data-act="close">Selesai</button>','done')
+ }
+}
 function info(b){
- return `<div class="who">${badge(b.kind)}<div><strong>${safe(b.name)} · ${safe(b.team)}</strong><small>${b.kind===5?types[b.kind]:'Meet with CEO'}</small></div>${flag(b)}</div><dl>${line('Tanggal',fmt(b.day))}${line('Waktu',range(b)+' WIB')+line('Durasi',durations[b.kind]+' menit')+line('WhatsApp',b.phone)+line('Topik',b.topic)}${b.reason?line('Pesan admin',b.reason):''}</dl>`
+ return `<div class="who">${badge(b.kind)}<div><strong>${safe(b.name)} · ${safe(b.team)}</strong><small>${b.kind===5?types[b.kind]:'Meet with CEO'}</small></div>${flag(b)}</div><dl>${line('Tanggal',fmt(b.day))}${line('Waktu',range(b)+' WIB')+line('Durasi',durations[b.kind]+' menit')+line('WhatsApp',b.phone)+(b.kind===5&&b.topic===types[5]?'':line('Topik',b.topic))}${b.reason?line('Pesan admin',b.reason):''}</dl>`
 }
 function message(b,event){
  const pending=event==='new',rem=event==='reminder'
- const open=pending?'Ada pengajuan meeting baru dari '+b.name+' ('+b.team+').':rem?'Pengingat meeting besok, '+b.name+'.':'Halo '+b.name+', '+({wait:'pengajuanmu sedang ditinjau.',yes:'meeting dengan CEO sudah dikonfirmasi.',change:'CEO mengusulkan waktu baru. Buka Jadwal saya untuk menanggapi.',no:'pengajuanmu belum disetujui.',cancel:'meeting dibatalkan.',done:'terima kasih sudah mengikuti meeting.'})[b.status]
- return {to:pending?'Admin CEO':b.name,phone:pending?'Nomor admin':b.phone,text:`Adsy · Meet with CEO\n\n${open}\n${fmt(b.day)}\n${range(b)} WIB\n\n${pending?'Buka Agenda CEO untuk meninjau.':'Lihat detail di menu Jadwal saya.'}`,event}
+ const auto=b.kind===5&&b.status==='yes'&&!rem
+ const open=auto?'Jadwal Diskusi OKR 2027 untuk '+b.team+(pending?' sudah dikonfirmasi otomatis.':' sudah dikonfirmasi.'):pending?'Ada pengajuan meeting baru dari '+b.name+' ('+b.team+').':rem?'Pengingat meeting besok, '+b.name+'.':'Halo '+b.name+', '+({wait:'pengajuanmu sedang ditinjau.',yes:'meeting dengan CEO sudah dikonfirmasi.',change:'CEO mengusulkan waktu baru. Buka Jadwal saya untuk menanggapi.',no:'pengajuanmu belum disetujui.',cancel:'meeting dibatalkan.',done:'terima kasih sudah mengikuti meeting.'})[b.status]
+ return {to:pending?'Admin CEO':b.name,phone:pending?'Nomor admin':b.phone,text:`Adsy · Meet with CEO\n\n${open}\n${fmt(b.day)}\n${range(b)} WIB\n\n${pending?(auto?'Lihat Agenda CEO.':'Buka Agenda CEO untuk meninjau.'):'Lihat detail di menu Jadwal saya.'}`,event}
 }
 
 let ready=false, busy=false,loading=false, seq=0
+
 const errors={
+ username:'Pilih username 3–30 karakter. Awali dengan huruf atau angka. Nama admin tidak tersedia.',
+ password:'Gunakan password 10–256 karakter yang berbeda dari username.',
+ credentials:'Username atau password salah. Coba lagi.',
+ taken:'Username sudah digunakan. Silakan masuk atau pilih username lain.',
+ slow:'Terlalu banyak percobaan. Coba lagi dalam 15 menit.',
+ sending:'WhatsApp sedang dikirim. Coba hapus lagi setelah proses selesai.',
  login:'Masuk kembali dengan kata sandi admin.',
  closed:'Jam tersebut tidak tersedia. Periksa durasi dan tanggal pilihanmu.',
  invalid:'Periksa kembali data yang kamu isi. Nomor WhatsApp harus berupa nomor Indonesia yang valid.',
@@ -148,8 +195,49 @@ function clearAccess(){
  closeBox();$('#switch').innerHTML='';$('.intro').innerHTML=''
  $main.innerHTML='';$('#nav').hidden=true
 }
+const accountEvents=typeof BroadcastChannel==='function'?new BroadcastChannel(admin?'adsy-admin':'adsy-members'):null
+if(accountEvents)accountEvents.onmessage=()=>location.reload()
+function memberForm(register=false,keepName=''){
+ const heading=register?'Buat akun':'Masuk ke jadwal'
+ $main.innerHTML=`<section class="panel memberGate">
+ <div class="kicker"><span></span> MEET WITH CEO</div>
+ <h2>${heading}</h2>
+ <p class="hint">${register?'Setelah daftar, kamu langsung masuk ke kalender.':'Masuk untuk melihat kalender dan mengelola jadwalmu.'}</p>
+ <form id="memberLogin">
+ <label>Username<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="30" minlength="3" placeholder="${register?'Contoh: nisa.adsy':'Username kamu'}" value="${safe(keepName)}"></label>
+ ${register?'<small>3–30 karakter. Gunakan huruf, angka, titik, garis bawah, atau tanda hubung.</small>':''}
+ <label>Password<span class="pwField"><input name="password" type="password" required maxlength="256" autocomplete="${register?'new-password':'current-password'}" placeholder="${register?'Minimal 10 karakter':'Password kamu'}"><button type="button" id="reveal" aria-label="Tampilkan password">Lihat</button></span></label>
+ <p class="error" role="alert" aria-live="polite"></p>
+ <button class="primary wide" type="submit">${register?'Daftar dan masuk':'Masuk'} ${svg('arrow')}</button></form>
+ <p class="memberSwitch">${register?'Sudah punya akun?':'Belum punya akun?'} <button class="link" id="toggleLogin">${register?'Masuk':'Daftar'}</button></p>
+ </section>`
+ const form=$('#memberLogin'),name=form.elements.username,pw=form.elements.password
+ $('#reveal').onclick=e=>{
+  pw.type=pw.type==='text'?'password':'text'
+  e.currentTarget.textContent=pw.type==='text'?'Tutup':'Lihat'
+  e.currentTarget.setAttribute('aria-label',pw.type==='text'?'Sembunyikan password':'Tampilkan password')
+ }
+ $('#toggleLogin').onclick=()=>memberForm(!register,name.value)
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const btn=form.querySelector('[type=submit]'),error=form.querySelector('.error')
+  if(btn.disabled)return
+  error.textContent=''
+  btn.disabled=true;$('#toggleLogin').disabled=true
+  try{
+   await call(register?'register':'login',{}, {username:name.value,password:pw.value})
+   pw.value=''
+   accountEvents?.postMessage('signed-in')
+   await boot()
+  }catch(err){
+   error.textContent=msgFor(err)
+   btn.disabled=false;$('#toggleLogin').disabled=false
+  }
+ }
+}
 function gate(err){
  clearAccess()
+ if(!admin&&err.message==='login')return memberForm()
  const login=admin&&err.message==='login'
  $main.innerHTML=`<section class="panel gate"><div class="kicker"><span></span>${admin?'RUANG ADMIN':'MEET WITH CEO'}</div>
  <h2>${login?'Masuk ke Agenda CEO':'Jadwal belum tersedia'}</h2>
@@ -169,7 +257,7 @@ function reshape(){
  render()
 }
 async function boot(){
- if(location.hash.startsWith('#tim='))history.replaceState(null,'',location.pathname+location.search)
+ if(/^#(tim|kelola)=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)
  try{
   db=await call('list')
   ready=true;$('#nav').hidden=false
@@ -225,7 +313,7 @@ function action(e){
  if(a==='reload')return location.reload()
  if(!ready||busy)return
  if(a==='close'||e.target===dialog)return closeBox()
- if(a==='logout'){call('logout').then(()=>location.reload()).catch(()=>toast('Gagal keluar. Coba lagi.'));return}
+ if(a==='logout'){call('logout').then(()=>{clearAccess();accountEvents?.postMessage('signed-out');location.reload()}).catch(()=>toast('Gagal keluar. Coba lagi.'));return}
  if(el)interact(el,a)
 }
 dialog.oncancel=e=>{if(busy)e.preventDefault()}
@@ -236,7 +324,7 @@ window.addEventListener('focus',refresh)
 document.addEventListener('visibilitychange',refresh)
 setInterval(refresh,20000)
 $('#nav').hidden=true
-$('#nav').innerHTML=`<button id="motion" class="motion"></button>${admin?`<a href="/jadwal/" class="home">${svg('calendar')}Booking</a><button class="home" data-act="logout">Keluar</button>`:`<button class="home" data-act="mine">${svg('booking')}Jadwal saya<span id="myCount"></span></button>`}`
+$('#nav').innerHTML=`<button id="motion" class="motion"></button>${admin?`<a href="/jadwal/" class="home">${svg('calendar')}Booking</a><button class="home" data-act="logout">Keluar</button>`:`<button class="home" data-act="mine">${svg('booking')}Jadwal saya<span id="myCount"></span></button><button class="home" data-act="logout">Keluar</button>`}`
 
 
 function motion(off){

@@ -321,3 +321,22 @@ body.saving,body.saving dialog{cursor:wait}
 .saving button,.saving input,.saving select,.saving a,.saving summary,.saving label{pointer-events:none;opacity:.68}
 #inviteText{width:100%;font-size:13px}
 @media(max-width:400px){.admin nav .home{font-size:11px;padding-inline:7px}.admin nav .home svg{display:none}}
+
+/* Halaman akses tim */
+.memberGate{max-width:416px;margin:clamp(20px,7vh,92px) 0 60px;padding:32px;background:linear-gradient(145deg,#1a2240f7,#0e142cf5);box-shadow:0 24px 80px #04071d65}
+.memberGate h2{font-size:32px;letter-spacing:-.04em;margin:14px 0 0}
+.memberGate .hint{margin:7px 0 22px;line-height:1.5}
+.memberGate .pwField{display:block;position:relative}
+.pwField input{padding-right:68px}
+#reveal{position:absolute;right:4px;top:0;height:100%;padding:0 10px;font-size:13px;color:#c2b6ff}
+.memberGate small{margin:6px 0 0;font-weight:400;color:#b0bcdc}
+.memberGate .error{margin-top:16px;color:#ffadbf;font-size:14px}
+.memberGate .primary{margin-top:7px}
+.memberSwitch{text-align:center;margin-top:21px;color:#c0c7dd;font-size:14px}
+.memberSwitch .link{font-weight:700;color:#c5baff;margin-left:4px}
+body:has(.memberGate) .intro,body:has(.memberGate) #switch,body:has(.memberGate) footer{display:none}
+.client .home svg{display:none}
+@media(max-width:760px){.memberGate{margin:clamp(92px,19vh,175px) auto 34px;padding:24px}.memberGate h2{font-size:28px}}
+@media(max-width:430px){.client header:has(nav:not([hidden])) .brand span{font-size:0}.client header:has(nav:not([hidden])) .brand b{font-size:16px}.client nav .home{padding-inline:8px}.client nav{gap:5px}}
+@media(max-width:355px){.client header:has(nav:not([hidden])) .brand b{display:none}}
+@media(max-height:680px){.memberGate{margin-top:25px}}
