@@ -310,7 +310,17 @@ body.lightslide .nav.n{background:linear-gradient(270deg,rgba(0,0,0,.08),transpa
 <g transform="translate(276 232)"><circle cx="13" cy="13" r="172" fill="#571a20" stroke="#ff9c7e" stroke-width="3"/>
 <circle r="172" fill="url(#okFace)" stroke="#ffe3cd" stroke-width="5"/><circle r="139" fill="url(#okDark)"/><circle r="106" fill="url(#okFace)"/><circle r="73" fill="url(#okDark)"/><circle r="40" fill="url(#okFace)"/><circle r="14" fill="#fff6e9"/></g>
 <g class="okArrow" stroke-linecap="round" stroke-linejoin="round"><path d="M282 238L470 82" stroke="#2a0b12" stroke-width="22" opacity=".45"/><path d="M276 232L466 74" stroke="#fff1de" stroke-width="11"/><path d="M452 86l4-54 46-34 6 46 46 10-38 44z" fill="#b9ffda" stroke="#f2fff7" stroke-width="5"/><path d="M456 82L508 38" stroke="#2f8a63" stroke-width="5"/></g>
-<path d="M92 72v38M73 91h38M533 262v26M520 275h26" stroke="#ffc9b0" stroke-width="7" stroke-linecap="round"/></svg><b>OKR 2027</b><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M13 4L21 12L13 20"/></svg><small>Target perusahaan</small></a><a href="/hargajual" class="choice" style="--accent:#ffd47b;--shade:#602758;--base:#1d0c30"><svg class="instrument" viewBox="0 0 600 450" aria-hidden="true">
+<path d="M92 72v38M73 91h38M533 262v26M520 275h26" stroke="#ffc9b0" stroke-width="7" stroke-linecap="round"/></svg><b>OKR 2027</b><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M13 4L21 12L13 20"/></svg><small>Target perusahaan</small></a><a id="goAnnual" href="/annual-meeting/" class="choice" style="--accent:#ffcf33;--shade:#2a5cf0;--base:#0a1f7a"><svg class="instrument" viewBox="0 0 600 450" aria-hidden="true">
+<defs><linearGradient id="amHorn" x2=".6" y2="1"><stop stop-color="#fff0a8"/><stop offset=".45" stop-color="#ffcf33"/><stop offset="1" stop-color="#f09a12"/></linearGradient>
+<linearGradient id="amCap" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b9caff"/></linearGradient>
+<radialGradient id="amHalo"><stop stop-color="#7ea2ff" stop-opacity=".6"/><stop offset="1" stop-color="#5b86ff" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="290" cy="230" rx="290" ry="215" fill="url(#amHalo)"/><ellipse cx="270" cy="424" rx="150" ry="14" fill="#040c3a" opacity=".5"/>
+<g class="amHornG"><path d="M176 268l38 108q6 18 25 14l22-5q17-5 11-22l-34-98z" fill="url(#amCap)" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+<path d="M146 172L372 74V332L146 270Z" fill="url(#amHorn)" stroke="#fff3c0" stroke-width="5" stroke-linejoin="round"/>
+<path d="M150 170h-38q-34 0-34 34v32q0 34 34 34h38z" fill="url(#amCap)" stroke="#fff" stroke-width="4"/>
+<ellipse cx="372" cy="203" rx="40" ry="130" fill="#c96f0a" stroke="#fff3c0" stroke-width="6"/><ellipse cx="376" cy="203" rx="17" ry="52" fill="#ffe27a"/></g>
+<g fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"><path class="amWave" d="M448 150q24 53 0 106"/><path class="amWave" style="--w:1" d="M488 116q42 87 0 174"/><path class="amWave" style="--w:2" d="M528 84q58 119 0 238"/></g>
+<path d="M122 84v34M105 101h34M456 372v28M442 386h28" stroke="#ffe27a" stroke-width="7" stroke-linecap="round"/></svg><b>Annual Meeting</b><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M13 4L21 12L13 20"/></svg><small>Persiapan tiap divisi</small></a><a href="/hargajual" class="choice" style="--accent:#ffd47b;--shade:#602758;--base:#1d0c30"><svg class="instrument" viewBox="0 0 600 450" aria-hidden="true">
 <defs>
 <linearGradient id="gold" x2=".8" y2="1"><stop stop-color="#fffac1"/><stop offset=".32" stop-color="#ffb346"/><stop offset=".55" stop-color="#fff3a7"/><stop offset="1" stop-color="#ff9535"/></linearGradient>
 <linearGradient id="plum" x2="1" y2=".7"><stop stop-color="#c35c99"/><stop offset=".46" stop-color="#65257a"/><stop offset="1" stop-color="#361354"/></linearGradient>
@@ -5228,13 +5238,20 @@ by('Form').onsubmit=async event=>{
 </script>
 <style>
 @media(min-width:961px){
- #portal{width:min(1420px,94%)}
- #portal nav{grid-template-columns:repeat(5,minmax(0,1fr))}
- #portal .choice b{font-size:clamp(16px,1.6vw,24px)}
+ #portal{width:min(1240px,93%);max-width:none}
+ #portal nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vh,18px)}
+ #portal .choice{grid-template-columns:min(33%,15vh) minmax(0,1fr) 22px;column-gap:14px;row-gap:4px;padding:clamp(12px,2.6vh,26px) 20px}
+ #portal .instrument{grid-column:1;grid-row:1/3;width:100%;margin:0}
+ #portal .choice b{align-self:end;font-size:clamp(18px,1.6vw,24px)}
+ #portal .choice small{grid-column:2;align-self:start}
+ #portal .choice .arrow{grid-column:3;grid-row:1/3;width:22px}
 }
-@media(min-width:741px) and (max-width:960px){#portal .choice:last-child{grid-column:1/-1;grid-template-columns:12.5% 1fr 20px}}
-@media(prefers-reduced-motion:no-preference){.okArrow{animation:okHit 5s cubic-bezier(.3,1.3,.5,1) infinite}}
+@media(min-width:1121px){#portal nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.okArrow{animation:okHit 5s cubic-bezier(.3,1.3,.5,1) infinite}
+.amHornG{transform-origin:200px 250px;animation:amHorn 4s ease-in-out infinite}.amWave{animation:amWave 2s calc(var(--w,0)*.22s) ease-out infinite both}}
 @keyframes okHit{0%{transform:translate(70px,-58px);opacity:0}9%,92%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes amHorn{0%,50%,100%{transform:rotate(-5deg)}8%,24%{transform:rotate(-10deg)}16%,32%{transform:rotate(-2deg)}}
+@keyframes amWave{0%{opacity:0}25%,55%{opacity:1}100%{opacity:0}}
 </style>
 <script>
 /* gambar slide dimuat saat slidenya dibuka, plus slide tetangganya */
